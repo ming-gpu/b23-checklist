@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B23 Checklist</title>
+<style>
+:root { color-scheme:light; --desktop:#3a6ea5; --face:#d4d0c8; --light:#fff; --mid:#808080; --dark:#404040; --ink:#000; --navy:#0a246a; --blue:#a6caf0; --warn:#9b0000; }
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; min-height:100%; }
+body { background:#e9e9e5; color:var(--ink); font:14px/1.5 Tahoma,"MS Sans Serif",Arial,sans-serif; }
+::selection { background:var(--navy); color:#fff; }
+button, select, input { font:inherit; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .row:focus-visible { outline:1px dotted #000; outline-offset:-4px; }
+[hidden] { display:none !important; }
+::-webkit-scrollbar { width:16px; height:16px; }
+::-webkit-scrollbar-track { background:#d4d0c8; box-shadow:inset 1px 1px #808080; }
+::-webkit-scrollbar-thumb { background:#d4d0c8; border:2px solid; border-color:#fff #404040 #404040 #fff; box-shadow:inset -1px -1px #808080; }
+.window { max-width:1020px; min-height:100vh; margin:0 auto; background:#f2f2f0; border-inline:1px solid #b9b9b5; display:flex; flex-direction:column; }
+header { position:sticky; top:0; z-index:10; background:var(--face); }
+.top { min-height:35px; display:flex; align-items:center; gap:7px; padding:3px 6px; background:linear-gradient(90deg,#0a246a 0%,#3768a2 67%,#a6caf0 100%); color:#fff; }
+.top h1 { margin:0; font-size:15px; font-weight:bold; letter-spacing:0; }
+.tabs { display:flex; align-items:end; gap:2px; padding:9px 8px 0; background:var(--face); border-bottom:1px solid #fff; }
+.tabs button { min-width:100px; padding:5px 13px 6px; background:#c8c5be; color:#222; border:1px solid; border-color:#fff #555 #fff #fff; box-shadow:inset 1px 1px #eee; border-radius:3px 3px 0 0; cursor:pointer; position:relative; top:1px; }
+.tabs button[aria-selected="true"] { background:var(--face); color:#000; font-weight:bold; border-bottom-color:var(--face); padding-top:7px; margin-top:-2px; z-index:1; }
+.tabs button:focus-visible { outline-offset:-3px; }
+.toolbar { min-height:42px; display:flex; gap:6px; align-items:center; padding:6px 10px; background:var(--face); border-bottom:1px solid #808080; }
+.toolbar select, .toolbar input { flex:1; min-width:0; padding:5px 6px; background:#fff; color:#000; border:2px solid; border-color:#808080 #fff #fff #808080; box-shadow:inset 1px 1px #404040; }
+.toolbar button, .chips button { background:var(--face); color:#000; border:2px solid; border-color:#fff #404040 #404040 #fff; box-shadow:inset -1px -1px #808080; cursor:pointer; }
+.toolbar button { min-width:34px; min-height:29px; padding:3px 11px; }
+.toolbar button:active, .chips button:active, .chips button[aria-pressed="true"] { border-color:#404040 #fff #fff #404040; box-shadow:inset 1px 1px #808080; }
+main { width:100%; flex:1; padding:18px 20px 36px; background:#f2f2f0; }
+.card { background:#f2f2f0; border:0; box-shadow:none; padding:0; margin:0 0 16px; }
+.card h2 { margin:0 0 9px; font-size:14px; font-weight:bold; background:linear-gradient(90deg,#0a246a,#447db3); color:#fff; padding:7px 10px; }
+ol.checks { list-style:none; margin:0; padding:0 2px; background:#f2f2f0; border:0; box-shadow:none; }
+.row { display:flex; align-items:baseline; gap:8px; padding:9px 8px; cursor:pointer; }
+.row + .row { border-top:1px solid #dcdcd9; }
+.row:not(.done):hover { background:#e5edf6; }
+.row .n { flex:0 0 30px; text-align:right; color:#555; font-variant-numeric:tabular-nums; }
+.row.nested { padding-left:30px; }
+.row .lbl { flex:1 1 auto; min-width:0; }
+.row .dots { flex:1 1 12px; border-bottom:1px dotted #999; transform:translateY(-3px); }
+.row .act { flex:0 1 auto; max-width:60%; text-align:right; font-weight:bold; white-space:pre-line; }
+.row.done { background:var(--navy); color:#fff; }
+.row.done .n, .row.done .act { color:#fff; }
+.row.done .dots { border-color:#fff; }
+.row.done:focus-visible { outline-color:#fff; }
+.sub { margin:10px 0 3px 36px; font-weight:bold; list-style:none; }
+.sub.nested { margin-left:54px; }
+.note { background:#ffffe1; border:1px solid #808080; padding:7px 9px; margin:9px 4px 3px; }
+.note strong { display:block; font-size:12px; margin-bottom:3px; text-transform:uppercase; }
+.note p { margin:0; white-space:pre-line; font-size:13px; }
+.note.warning strong, .note.caution strong { color:var(--warn); }
+.hint { color:#343434; font-size:12px; margin:0 2px 11px; }
+.proc-cat { margin:18px 2px 8px; font-size:13px; font-weight:bold; text-transform:uppercase; letter-spacing:.2px; color:#0a246a; }
+.proc-cat .count { font-weight:400; }
+.proc { background:#f2f2f0; border:1px solid #b9b9b5; box-shadow:none; margin:0 0 8px; }
+.proc summary { display:flex; justify-content:space-between; gap:10px; padding:9px 11px; cursor:pointer; background:#e9e9e5; font-size:14px; font-weight:bold; list-style:none; }
+.proc summary:hover { background:#dce8f4; }
+.proc summary::-webkit-details-marker { display:none; }
+.proc[open] summary { background:#e3ecf7; border-bottom:1px solid #b9b9b5; }
+.proc .src { color:#555; font-size:12px; font-weight:400; white-space:nowrap; }
+.proc .blocks { background:#f2f2f0; color:#111; padding:8px 13px 15px; line-height:1.55; }
+.proc h3 { display:block; background:linear-gradient(90deg,#0a246a,#a6caf0); color:#fff; font-size:13px; font-weight:bold; padding:3px 7px; margin:10px 0 4px; }
+.step { display:flex; gap:10px; padding:6px 0; border-bottom:1px solid #dcdcd9; }
+.step .snum { flex:0 0 28px; text-align:right; color:#555; font-weight:bold; }
+.step.sub { padding-left:30px; }
+.bullet { display:flex; gap:10px; padding:5px 0 5px 30px; }
+.warn { border:2px solid var(--warn); background:#fff; color:var(--warn); padding:6px 8px; font-weight:bold; }
+.ref-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+.ref-grid .card { margin:0; border:1px solid #d2d2d0; padding:6px; }
+.ref-grid .card h2 { margin:0; }
+.ref-grid .card .kv, .ref-grid .card table.sheet, .ref-grid .card p.hint { margin-left:4px; margin-right:4px; }
+.kv { display:grid; grid-template-columns:1fr auto; gap:3px 10px; margin:6px 0 0; font-size:13px; }
+.kv dt { color:#444; } .kv dd { margin:0; text-align:right; font-weight:bold; }
+table.sheet { width:100%; border-collapse:collapse; font-size:13px; margin-top:6px; background:#f2f2f0; border:2px solid; border-color:#808080 #fff #fff #808080; }
+table.sheet th { background:#0a246a; color:#fff; text-align:left; padding:5px 6px; }
+table.sheet td { text-align:left; padding:5px 6px; border-bottom:1px solid #ccc; }
+table.sheet td:last-child, table.sheet th:last-child { text-align:right; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 9px; }
+.chips button { padding:5px 10px; }
+.chips button[aria-pressed="true"] { font-weight:bold; outline:1px dotted #000; outline-offset:-4px; }
+@media (max-width:600px) {
+  .window { margin:0; min-height:100vh; border:0; }
+  header { top:0; }
+  .tabs { gap:1px; padding:6px 4px 0; }
+  .tabs button { min-width:0; flex:1; padding:6px 2px; font-size:12px; }
+  .tabs button[aria-selected="true"] { padding-top:8px; }
+  .toolbar { padding:5px 4px; gap:4px; }
+  .toolbar button { padding:3px 8px; }
+  main { padding:12px 9px 24px; }
+  .row .act { max-width:48%; }
+}
+</style>
+</head>
+<body>
+<div class="window">
+<header>
+  <div class="top">
+    <h1>B23 Checklist</h1>
+  </div>
+    <nav class="tabs" aria-label="Views">
+      <button data-view="checklist" aria-selected="true">Checklist</button>
+      <button data-view="procedures" aria-selected="false">Procedures</button>
+      <button data-view="reference" aria-selected="false">Reference</button>
+    </nav>
+  <div class="toolbar" id="bar-checklist">
+    <button id="gprev" aria-label="Previous group">‹</button>
+    <select id="group" aria-label="Checklist group">
+<option value="0">BEFORE START</option>
+<option value="1">STARTING ENGINE</option>
+<option value="2">AFTER START</option>
+<option value="3">TAXI &amp; ENGINE RUN UP</option>
+<option value="4">TAKE-OFF</option>
+<option value="5">CLIMB / CRUISE / DESCEND</option>
+<option value="6">APPROACH / LANDING / GO-AROUND</option>
+<option value="7">AFTER LANDING &amp; SHUT DOWN</option>
+<option value="8">SHORT &amp; SOFT FIELD TAKE-OFF</option>
+    </select>
+    <button id="gnext" aria-label="Next group">›</button>
+    <button id="reset" title="Uncheck all">Reset</button>
+  </div>
+  <div class="toolbar" id="bar-procedures" hidden>
+    <input id="q" type="search" placeholder="Search procedures…" aria-label="Search procedures">
+  </div>
+</header>
+<main>
+  <section id="view-checklist">
+    <p class="hint">Tap a row to mark it done. Progress is saved on this device.</p>
+    <section class="cl-group" data-group="0">
+<article class="card"><h2>BEFORE START</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">External inspection</span><span class="dots" aria-hidden="true"></span><span class="act">Completed</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Wheel chocks &amp; pitot cover</span><span class="dots" aria-hidden="true"></span><span class="act">Removed</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Fuel caps &amp; wing lockers</span><span class="dots" aria-hidden="true"></span><span class="act">Check</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Mass &amp; balance</span><span class="dots" aria-hidden="true"></span><span class="act">In limits</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Papers</span><span class="dots" aria-hidden="true"></span><span class="act">Checked &amp; on board</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">Loose objects</span><span class="dots" aria-hidden="true"></span><span class="act">Stowed</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">Passenger briefing (if applicable) ¹</span><span class="dots" aria-hidden="true"></span><span class="act">Completed</span></li>
+<li class="row" tabindex="0"><span class="n">8.</span><span class="lbl">Rudders pedals ²</span><span class="dots" aria-hidden="true"></span><span class="act">Adjusted</span></li>
+<li class="row" tabindex="0"><span class="n">9.</span><span class="lbl">Parking brake</span><span class="dots" aria-hidden="true"></span><span class="act">Set</span></li>
+<li class="row" tabindex="0"><span class="n">10.</span><span class="lbl">Circuit breakers</span><span class="dots" aria-hidden="true"></span><span class="act">Check</span></li>
+<li class="row" tabindex="0"><span class="n">11.</span><span class="lbl">Seat belts</span><span class="dots" aria-hidden="true"></span><span class="act">Fastened</span></li>
+<li class="row" tabindex="0"><span class="n">12.</span><span class="lbl">Flight controls</span><span class="dots" aria-hidden="true"></span><span class="act">Free &amp; correct</span></li>
+<li class="row" tabindex="0"><span class="n">13.</span><span class="lbl">Canopy</span><span class="dots" aria-hidden="true"></span><span class="act">Locked</span></li>
+</ol>
+<aside class="note note"><strong>NOTE (1)</strong><p>Consider: Seat belt usage, ventilation usage, emergency evacuation, sterile cockpit during critical flight phases, traffic avoidance, LVL button, parachute.</p></aside>
+<aside class="note warning"><strong>WARNING (2)</strong><p>Adjusting of rudder pedals during flight is prohibited.
+Make sure the pedals are set symmetrically and locked into their position.</p></aside>
+</article>
+</section>
+<section class="cl-group" data-group="1" hidden>
+<article class="card"><h2>STARTING ENGINE</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Throttle</span><span class="dots" aria-hidden="true"></span><span class="act">Closed or max 5mm open</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Propeller control</span><span class="dots" aria-hidden="true"></span><span class="act">Full forward</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Carb heat</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Choke (cold engine only)</span><span class="dots" aria-hidden="true"></span><span class="act">Unlock, pull to open, lock</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Master battery</span><span class="dots" aria-hidden="true"></span><span class="act">ON</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">Backup battery</span><span class="dots" aria-hidden="true"></span><span class="act">ON</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">Total time</span><span class="dots" aria-hidden="true"></span><span class="act">Record</span></li>
+<li class="row" tabindex="0"><span class="n">8.</span><span class="lbl">Fuel quantity</span><span class="dots" aria-hidden="true"></span><span class="act">Verify</span></li>
+<li class="row" tabindex="0"><span class="n">9.</span><span class="lbl">Fuel selector</span><span class="dots" aria-hidden="true"></span><span class="act">Full tanks: LEFT, else LOWEST</span></li>
+<li class="row" tabindex="0"><span class="n">10.</span><span class="lbl">Dimmers &amp; day/night switch ¹</span><span class="dots" aria-hidden="true"></span><span class="act">As required</span></li>
+<li class="row" tabindex="0"><span class="n">11.</span><span class="lbl">Strobe &amp; NAV lights</span><span class="dots" aria-hidden="true"></span><span class="act">ON</span></li>
+<li class="row" tabindex="0"><span class="n">12.</span><span class="lbl">Fuel pump ²</span><span class="dots" aria-hidden="true"></span><span class="act">ON, monitor pressure</span></li>
+<li class="row" tabindex="0"><span class="n">13.</span><span class="lbl">Propeller area</span><span class="dots" aria-hidden="true"></span><span class="act">Clear</span></li>
+<li class="row" tabindex="0"><span class="n">14.</span><span class="lbl">Ignition switch ³</span><span class="dots" aria-hidden="true"></span><span class="act">Turn to START (max 5 sec.)</span></li>
+<li class="sub">After engine start:</li>
+<li class="row" tabindex="0"><span class="n">15.</span><span class="lbl">Throttle</span><span class="dots" aria-hidden="true"></span><span class="act">wait for 3 seconds, then ±2000 RPM</span></li>
+<li class="row" tabindex="0"><span class="n">16.</span><span class="lbl">Oil pressure</span><span class="dots" aria-hidden="true"></span><span class="act">2-7 bar within 10 sec</span></li>
+<li class="row" tabindex="0"><span class="n">17.</span><span class="lbl">Choke</span><span class="dots" aria-hidden="true"></span><span class="act">OFF, after engine runs smoothly</span></li>
+</ol>
+<aside class="note note"><strong>NOTE (1)</strong><p>The dimming slope of the LED indication lights is set to a lesser effect for master caution and warning which can cause that the other lights which are not illuminated during start-up are set too low.</p></aside>
+<aside class="note note"><strong>NOTE (2)</strong><p>The power consumption of the strobe lights cause a fluctuating sound of the fuel pump.
+Unnecessary fuel pump operation with engine off should be avoided to not overflow the carburettors.</p></aside>
+<aside class="note caution"><strong>CAUTION (3)</strong><p>The starter should be activated for maximum 5 sec., followed by a 2 min. pause for starter and starter circuit cooling. Maximum 3 consecutive attempts.</p></aside>
+</article>
+</section>
+<section class="cl-group" data-group="2" hidden>
+<article class="card"><h2>AFTER START</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Throttle ¹</span><span class="dots" aria-hidden="true"></span><span class="act">±2000 RPM until oil temp. &gt;50 °C</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Avionics switch</span><span class="dots" aria-hidden="true"></span><span class="act">ON</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Backup battery</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Voltage</span><span class="dots" aria-hidden="true"></span><span class="act">Check min. 11.0V</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">ALT-1 switch</span><span class="dots" aria-hidden="true"></span><span class="act">ON, check volt increase ±13.4V</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">ALT-2 switch</span><span class="dots" aria-hidden="true"></span><span class="act">ON, check volt increase ±13.8V
+max. 14.1V, short time peaks 14.4V allowed</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">EFIS-L3 switch</span><span class="dots" aria-hidden="true"></span><span class="act">ON</span></li>
+<li class="row" tabindex="0"><span class="n">8.</span><span class="lbl">Flaps</span><span class="dots" aria-hidden="true"></span><span class="act">Check full travel &amp; retract</span></li>
+<li class="row" tabindex="0"><span class="n">9.</span><span class="lbl">Autopilot</span><span class="dots" aria-hidden="true"></span><span class="act">Engage for each test</span></li>
+<li class="row nested" tabindex="0"><span class="n">•</span><span class="lbl">Flight controls</span><span class="dots" aria-hidden="true"></span><span class="act">Check
+Verify AP can be overpowered in pitch and roll</span></li>
+<li class="row nested" tabindex="0"><span class="n">•</span><span class="lbl">Trim</span><span class="dots" aria-hidden="true"></span><span class="act">Press
+Verify AP disengages and audio alert sounds</span></li>
+<li class="row nested" tabindex="0"><span class="n">•</span><span class="lbl">CWS button</span><span class="dots" aria-hidden="true"></span><span class="act">Press long
+Verify AP disengages temporarily</span></li>
+<li class="row nested" tabindex="0"><span class="n">•</span><span class="lbl">CWS button</span><span class="dots" aria-hidden="true"></span><span class="act">Press short
+Verify AP disengages and audio alert sounds</span></li>
+<li class="row" tabindex="0"><span class="n">10.</span><span class="lbl">Autopilot &amp; Flight director</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">11.</span><span class="lbl">Altimeters</span><span class="dots" aria-hidden="true"></span><span class="act">PFD &amp; L3 set QNH</span></li>
+<li class="row" tabindex="0"><span class="n">12.</span><span class="lbl">COM/NAV/Flight plan/PFD/MFD</span><span class="dots" aria-hidden="true"></span><span class="act">As required</span></li>
+<li class="row" tabindex="0"><span class="n">13.</span><span class="lbl">Master caution ²</span><span class="dots" aria-hidden="true"></span><span class="act">Confirm OFF</span></li>
+<li class="row" tabindex="0"><span class="n">14.</span><span class="lbl">Fuel selector</span><span class="dots" aria-hidden="true"></span><span class="act">Other tank</span></li>
+</ol>
+<aside class="note note"><strong>NOTE (1)</strong><p>If engine is cold and OAT &lt;10°C, monitor RPM after engine start. In case RPM decreases gradually, carburettor ice might be forming. Pull carb heat and check if RPM increases back to previous value.</p></aside>
+<aside class="note note"><strong>NOTE (2)</strong><p>Do not initiate taxi when oil temp less than 50°C</p></aside>
+</article>
+</section>
+<section class="cl-group" data-group="3" hidden>
+<article class="card"><h2>TAXIING</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Brakes</span><span class="dots" aria-hidden="true"></span><span class="act">Check</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Nose gear steering</span><span class="dots" aria-hidden="true"></span><span class="act">Check</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Flight instruments</span><span class="dots" aria-hidden="true"></span><span class="act">Check indication PFD/MFD/L3</span></li>
+</ol>
+</article>
+<article class="card"><h2>ENGINE RUN UP</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Heading ¹</span><span class="dots" aria-hidden="true"></span><span class="act">Upwind (for cooling)</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Parking brake</span><span class="dots" aria-hidden="true"></span><span class="act">Set</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Throttle</span><span class="dots" aria-hidden="true"></span><span class="act">±2000 RPM</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Fuel selector</span><span class="dots" aria-hidden="true"></span><span class="act">Full tanks: LEFT, else FULLEST</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Fuel pump</span><span class="dots" aria-hidden="true"></span><span class="act">OFF, monitor pressure</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">Propeller control</span><span class="dots" aria-hidden="true"></span><span class="act">Full forward</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">Stick</span><span class="dots" aria-hidden="true"></span><span class="act">Hold aft during runup</span></li>
+<li class="row" tabindex="0"><span class="n">8.</span><span class="lbl">Throttle</span><span class="dots" aria-hidden="true"></span><span class="act">4000 RPM</span></li>
+<li class="row" tabindex="0"><span class="n">9.</span><span class="lbl">Ignition switch</span><span class="dots" aria-hidden="true"></span><span class="act">L/BOTH/R/BOTH
+max. drop 300 RPM, max. diff. 115 RPM</span></li>
+<li class="row" tabindex="0"><span class="n">10.</span><span class="lbl">Carb heat</span><span class="dots" aria-hidden="true"></span><span class="act">ON, check RPM drop, OFF</span></li>
+<li class="row" tabindex="0"><span class="n">11.</span><span class="lbl">Propeller control</span><span class="dots" aria-hidden="true"></span><span class="act">Cycle 4x over full range
+min. drop of 200 RPM</span></li>
+<li class="row" tabindex="0"><span class="n">12.</span><span class="lbl">Throttle</span><span class="dots" aria-hidden="true"></span><span class="act">Max power
+check acceleration / min. 5500 RPM / engine in limits</span></li>
+<li class="row" tabindex="0"><span class="n">13.</span><span class="lbl">Throttle</span><span class="dots" aria-hidden="true"></span><span class="act">Idle, then ±2000 RPM</span></li>
+<li class="row" tabindex="0"><span class="n">14.</span><span class="lbl">Fuel pump ²</span><span class="dots" aria-hidden="true"></span><span class="act">ON, monitor pressure</span></li>
+</ol>
+<aside class="note caution"><strong>CAUTION (1)</strong><p>The engine run up check should be performed with the aircraft heading upwind and NOT on loose terrain (the propeller may suck grit, which can damage the leading edges of the propeller blades).</p></aside>
+<aside class="note note"><strong>NOTE (2)</strong><p>The electric fuel pump not only serves as back up for take-off and landing but also to suppress fuel vapor formation. Keep the pump running during ground operations and take-off.</p></aside>
+</article>
+</section>
+<section class="cl-group" data-group="4" hidden>
+<article class="card"><h2>BEFORE TAKE OFF</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Canopy</span><span class="dots" aria-hidden="true"></span><span class="act">Locked &amp; pushed</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Seat belts</span><span class="dots" aria-hidden="true"></span><span class="act">Fastened</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Flight controls</span><span class="dots" aria-hidden="true"></span><span class="act">Check free</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Trim</span><span class="dots" aria-hidden="true"></span><span class="act">Confirm at white marking</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Flaps</span><span class="dots" aria-hidden="true"></span><span class="act">Take-off position (10°)</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">AEPS handle (if installed)</span><span class="dots" aria-hidden="true"></span><span class="act">Remove pin</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">Engine instruments</span><span class="dots" aria-hidden="true"></span><span class="act">Within limits</span></li>
+<li class="row" tabindex="0"><span class="n">8.</span><span class="lbl">Take-off review ¹</span><span class="dots" aria-hidden="true"></span><span class="act">Completed</span></li>
+</ol>
+<aside class="note review"><strong>TAKE-OFF REVIEW (1)</strong><p>Consider: runway intersection, take-off technique, initial turn and climb altitude. Non-normal such as RTO/EFATO and TEM.</p></aside>
+</article>
+<article class="card"><h2>NORMAL TAKE-OFF</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Crosswind</span><span class="dots" aria-hidden="true"></span><span class="act">Within limits</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Runway heading</span><span class="dots" aria-hidden="true"></span><span class="act">Check</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Carb heat</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Propeller control</span><span class="dots" aria-hidden="true"></span><span class="act">Full forward</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Landing light</span><span class="dots" aria-hidden="true"></span><span class="act">When clearance received: ON</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">Engine instruments</span><span class="dots" aria-hidden="true"></span><span class="act">Check</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">Airspeed</span><span class="dots" aria-hidden="true"></span><span class="act">Check alive</span></li>
+</ol>
+<aside class="note warning"><strong>WARNING</strong><p>Take-off, initial climb, final approach and landing with AP engaged and any operations with a malfunctioning AP are PROHIBITED.</p></aside>
+</article>
+<article class="card"><h2>AFTER TAKE OFF</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Flaps</span><span class="dots" aria-hidden="true"></span><span class="act">Retract to UP at Vy 74 kt &amp; above 250’ AGL</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Propeller control</span><span class="dots" aria-hidden="true"></span><span class="act">Set 5400 RPM</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Fuel pump ¹</span><span class="dots" aria-hidden="true"></span><span class="act">OFF above 1000 AGL</span></li>
+</ol>
+<aside class="note note"><strong>NOTE (1)</strong><p>Switching the fuel pump off will cause a transient in the fuel pressure potentially resulting in low fuel pressure warning. A 5 sec. delay until pressure returns to safe limits is permissible</p></aside>
+</article>
+</section>
+<section class="cl-group" data-group="5" hidden>
+<article class="card"><h2>CLIMB</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Airspeed</span><span class="dots" aria-hidden="true"></span><span class="act">Best angle of climb: Vx = 62 KIAS
+Best rate of climb: Vy = 74 KIAS</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Power</span><span class="dots" aria-hidden="true"></span><span class="act">Full / 5400 RPM</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Engine temperatures ¹</span><span class="dots" aria-hidden="true"></span><span class="act">Monitor</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Altimeter</span><span class="dots" aria-hidden="true"></span><span class="act">PFD &amp; L3 set</span></li>
+</ol>
+<aside class="note caution"><strong>CAUTION (1)</strong><p>If the cylinder head temperature/coolant temperature or oil temperature approach their limits, reduce the climb angle to increase airspeed and thus fulfil the limits.</p></aside>
+</article>
+<article class="card"><h2>CRUISE</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Power</span><span class="dots" aria-hidden="true"></span><span class="act">25” / 5000 RPM</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Fuel selector</span><span class="dots" aria-hidden="true"></span><span class="act">Fullest</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Fuel flow</span><span class="dots" aria-hidden="true"></span><span class="act">Check</span></li>
+</ol>
+</article>
+<article class="card"><h2>DESCEND</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Altimeter</span><span class="dots" aria-hidden="true"></span><span class="act">PFD &amp; L3 Set</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Power</span><span class="dots" aria-hidden="true"></span><span class="act">20” / max. 5000 RPM</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Airspeed</span><span class="dots" aria-hidden="true"></span><span class="act">100 KIAS</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Engine temperatures ¹</span><span class="dots" aria-hidden="true"></span><span class="act">Monitor</span></li>
+</ol>
+<aside class="note caution"><strong>CAUTION (1)</strong><p>It is not advisable to reduce the engine throttle control lever to minimum when descending from very high altitude. In such cases the engine temperature gets too low and loss of power may occur.
+Descending for extended periods of time at higher RPM can lead to exceeding EGT maximum limit. Reduce RPM accordingly.</p></aside>
+</article>
+</section>
+<section class="cl-group" data-group="6" hidden>
+<article class="card"><h2>APPROACH</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">ATIS/Aerodrome information</span><span class="dots" aria-hidden="true"></span><span class="act">Received</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Altimeters</span><span class="dots" aria-hidden="true"></span><span class="act">PFD &amp; L3 Set</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Seat belts</span><span class="dots" aria-hidden="true"></span><span class="act">Fastened</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Loose objects</span><span class="dots" aria-hidden="true"></span><span class="act">Stowed</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Landing light</span><span class="dots" aria-hidden="true"></span><span class="act">ON</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">Approach review</span><span class="dots" aria-hidden="true"></span><span class="act">Completed</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">Autopilot &amp; Flight director</span><span class="dots" aria-hidden="true"></span><span class="act">OFF below 1000 AGL</span></li>
+</ol>
+</article>
+<article class="card"><h2>DOWNWIND</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Brakes</span><span class="dots" aria-hidden="true"></span><span class="act">Checked</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Fuel selector</span><span class="dots" aria-hidden="true"></span><span class="act">Fullest</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Power</span><span class="dots" aria-hidden="true"></span><span class="act">Set for 80 KIAS (±22” / 5000 RPM)</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Carb heat</span><span class="dots" aria-hidden="true"></span><span class="act">When OAT &lt;10°C: ON</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Fuel pump</span><span class="dots" aria-hidden="true"></span><span class="act">ON</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">Autopilot &amp; Flight director</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">Crosswind</span><span class="dots" aria-hidden="true"></span><span class="act">Within limits</span></li>
+</ol>
+</article>
+<article class="card"><h2>FINAL</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Flaps</span><span class="dots" aria-hidden="true"></span><span class="act">As required (Full = default)</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Airspeed</span><span class="dots" aria-hidden="true"></span><span class="act">65 KIAS</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Landing clearance</span><span class="dots" aria-hidden="true"></span><span class="act">Received</span></li>
+<li class="sub">Short final:</li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Propeller control</span><span class="dots" aria-hidden="true"></span><span class="act">Full forward</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Carb heat</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+</ol>
+</article>
+<article class="card"><h2>BAULKED LANDING and GO-AROUND</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Throttle</span><span class="dots" aria-hidden="true"></span><span class="act">Max power</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Carb heat</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Airspeed</span><span class="dots" aria-hidden="true"></span><span class="act">Min. 65 KIAS</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Flaps</span><span class="dots" aria-hidden="true"></span><span class="act">Take-off position (10°)</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Trim</span><span class="dots" aria-hidden="true"></span><span class="act">As required</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">Flaps</span><span class="dots" aria-hidden="true"></span><span class="act">Retract to UP at Vy 74 kt &amp; above 250’ AGL</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">Propeller control</span><span class="dots" aria-hidden="true"></span><span class="act">5400 RPM</span></li>
+</ol>
+</article>
+</section>
+<section class="cl-group" data-group="7" hidden>
+<article class="card"><h2>AFTER LANDING</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Throttle</span><span class="dots" aria-hidden="true"></span><span class="act">±2000 RPM</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Flaps</span><span class="dots" aria-hidden="true"></span><span class="act">UP</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Fuel pump</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Pitot heat switch</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+</ol>
+</article>
+<article class="card"><h2>SHUT DOWN</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Parking brake</span><span class="dots" aria-hidden="true"></span><span class="act">SET</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Propeller control</span><span class="dots" aria-hidden="true"></span><span class="act">Full forward</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Engine instruments</span><span class="dots" aria-hidden="true"></span><span class="act">Within limits</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Throttle</span><span class="dots" aria-hidden="true"></span><span class="act">Idle</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Ignition switch</span><span class="dots" aria-hidden="true"></span><span class="act">Right, then OFF</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">Landing &amp; NAV lights</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">Alt 1 &amp; Alt 2</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">8.</span><span class="lbl">Avionics switch</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">9.</span><span class="lbl">EFIS-L3 switch</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">10.</span><span class="lbl">Total time</span><span class="dots" aria-hidden="true"></span><span class="act">Record</span></li>
+<li class="row" tabindex="0"><span class="n">11.</span><span class="lbl">Master switch</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">12.</span><span class="lbl">EFIS-L3</span><span class="dots" aria-hidden="true"></span><span class="act">Shutdown</span></li>
+<li class="row" tabindex="0"><span class="n">13.</span><span class="lbl">AEPS Handle (if installed)</span><span class="dots" aria-hidden="true"></span><span class="act">Install pin</span></li>
+<li class="row" tabindex="0"><span class="n">14.</span><span class="lbl">Fuel selector</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">15.</span><span class="lbl">Parking brake</span><span class="dots" aria-hidden="true"></span><span class="act">As required</span></li>
+</ol>
+</article>
+<article class="card"><h2>SECURING</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Cockpit</span><span class="dots" aria-hidden="true"></span><span class="act">Clean, note discrepancies</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Secure stick</span><span class="dots" aria-hidden="true"></span><span class="act">As required</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Wheel chocks</span><span class="dots" aria-hidden="true"></span><span class="act">In place</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Pitot cover</span><span class="dots" aria-hidden="true"></span><span class="act">Installed</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Oil access hatch</span><span class="dots" aria-hidden="true"></span><span class="act">OPEN</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">Canopy</span><span class="dots" aria-hidden="true"></span><span class="act">Closed &amp; locked</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">Wing tie-down</span><span class="dots" aria-hidden="true"></span><span class="act">As required</span></li>
+<li class="row" tabindex="0"><span class="n">8.</span><span class="lbl">Aircraft exterior</span><span class="dots" aria-hidden="true"></span><span class="act">Clean</span></li>
+</ol>
+</article>
+</section>
+<section class="cl-group" data-group="8" hidden>
+<article class="card"><h2>SHORT AND SOFT FIELD TAKE-OFF</h2>
+<ol class="checks">
+<li class="row" tabindex="0"><span class="n">1.</span><span class="lbl">Line-up</span><span class="dots" aria-hidden="true"></span><span class="act">Use all available runway</span></li>
+<li class="row" tabindex="0"><span class="n">2.</span><span class="lbl">Crosswind</span><span class="dots" aria-hidden="true"></span><span class="act">Within limits</span></li>
+<li class="row" tabindex="0"><span class="n">3.</span><span class="lbl">Runway heading</span><span class="dots" aria-hidden="true"></span><span class="act">Check</span></li>
+<li class="row" tabindex="0"><span class="n">4.</span><span class="lbl">Carb heat</span><span class="dots" aria-hidden="true"></span><span class="act">OFF</span></li>
+<li class="row" tabindex="0"><span class="n">5.</span><span class="lbl">Propeller control</span><span class="dots" aria-hidden="true"></span><span class="act">Full forward</span></li>
+<li class="row" tabindex="0"><span class="n">6.</span><span class="lbl">Landing light</span><span class="dots" aria-hidden="true"></span><span class="act">ON</span></li>
+<li class="row" tabindex="0"><span class="n">7.</span><span class="lbl">Short field take-off</span><span class="dots" aria-hidden="true"></span><span class="act">Static take-off
+Stick aft to lift nosewheel a.s.a.p.
+As nosewheel rises, release backpressure slightly
+As A/C becomes airborne, level off in ground effect
+Accelerate to Vx or Vy in ground effect</span></li>
+</ol>
+</article>
+</section>
+  </section>
+  <section id="view-procedures" hidden>
+    <div class="chips" id="cats">
+      <button data-cat="all" aria-pressed="true">All</button>
+      <button data-cat="Take-off" aria-pressed="false">Take-off</button>
+      <button data-cat="Flight" aria-pressed="false">Flight</button>
+      <button data-cat="Airwork" aria-pressed="false">Airwork</button>
+      <button data-cat="Stalls" aria-pressed="false">Stalls</button>
+      <button data-cat="Landing" aria-pressed="false">Landing</button>
+      <button data-cat="Abnormal" aria-pressed="false">Abnormal</button>
+    </div>
+    <h2 class="proc-cat" data-cat="Take-off">Take-off <span class="count">3</span></h2>
+<div class="proc-list" data-cat="Take-off">
+<details class="proc" data-title="normal take-off"><summary><span>Normal take-off</span><span class="src">p. 1</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Check the windsock, confirm crosswind within limits</span></div>
+<div class="step"><span class="snum">2.</span><span>Check base, final and runway for traffic conflict</span></div>
+<div class="step"><span class="snum">3.</span><span>Identify and verify correct runway and/or intersection</span></div>
+<div class="step"><span class="snum">4.</span><span>Line up on the runway centerline</span></div>
+<div class="step"><span class="snum">5.</span><span>Brakes apply with feet</span></div>
+<div class="step"><span class="snum">6.</span><span>Identify the runway and check headings (G3X and EFIS)</span></div>
+<div class="step"><span class="snum">7.</span><span>Confirm Checklist complete</span></div>
+<div class="step"><span class="snum">8.</span><span>Stick into the wind</span></div>
+<div class="step"><span class="snum">9.</span><span>Take an aiming point or Outside Reference Point</span></div>
+<div class="step"><span class="snum">10.</span><span>Call ”Take-off” when take-off clearance received and ready to commence take-off procedure</span></div>
+<div class="step"><span class="snum">11.</span><span>Heels on the floor, release brakes while smoothly applying full power</span></div>
+<div class="step"><span class="snum">12.</span><span>Maintain directional control with rudder</span></div>
+<div class="step"><span class="snum">13.</span><span>Check engine instruments</span></div>
+<div class="step"><span class="snum">14.</span><span>Check airspeed increasing, call “Airspeed Alive”</span></div>
+<div class="step"><span class="snum">15.</span><span>Reduce aileron input as airspeed increases, glareshield parallel to horizon</span></div>
+<div class="step"><span class="snum">16.</span><span>Lift-off at 50 kt, initial climb 64 kt</span></div>
+<div class="step"><span class="snum">17.</span><span>Accelerate to climb speed 74 KIAS (Vy)</span></div>
+<div class="step"><span class="snum">18.</span><span>At Vy 74 kt and at 250 ft AGL Flaps UP, adjust trim</span></div>
+<div class="step"><span class="snum">19.</span><span>Propeller Control set 5400RPM, max continuous power</span></div>
+<div class="step"><span class="snum">20.</span><span>Fuel Pump OFF above 1000ft AGL</span></div>
+<div class="step"><span class="snum">21.</span><span>Accomplish AFTER TAKE OFF checklist</span></div>
+</div></details>
+<details class="proc" data-title="short &amp; soft field take-off"><summary><span>Short &amp; soft field take-off</span><span class="src">p. 1</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Proceed as normal take-off (items 1-10)</span></div>
+<div class="step"><span class="snum">2.</span><span>Maintain full brake pressure with feet</span></div>
+<div class="step"><span class="snum">3.</span><span>Slowly and smoothly apply full throttle</span></div>
+<div class="step"><span class="snum">4.</span><span>Check power/engine instruments</span></div>
+<div class="step"><span class="snum">5.</span><span>Release brakes, heels on the floor</span></div>
+<div class="step"><span class="snum">6.</span><span>Maintain directional control with rudder</span></div>
+<div class="step"><span class="snum">7.</span><span>Stick aft to lift nosewheel as soon as possible</span></div>
+<div class="step"><span class="snum">8.</span><span>As nosewheel rises, release backpressure slightly</span></div>
+<div class="step"><span class="snum">9.</span><span>As aircraft becomes airborne, level off in ground effect</span></div>
+<div class="step"><span class="snum">10.</span><span>Accelerate to Vx or Vy in ground effect</span></div>
+<div class="step"><span class="snum">11.</span><span>Proceed as normal take-off (items 19-21)</span></div>
+</div></details>
+<details class="proc" data-title="obstacle take-off"><summary><span>Obstacle take-off</span><span class="src">p. 1</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Proceed as short field take-off (items 1–7)</span></div>
+<div class="step"><span class="snum">2.</span><span>Climb at 64 KIAS (Vx flaps 10)</span></div>
+<div class="step"><span class="snum">3.</span><span>After clearing the obstacle, accelerate to 74 KIAS (Vy)</span></div>
+<div class="step"><span class="snum">4.</span><span>Proceed according normal take-off (items 19-21)</span></div>
+</div></details>
+</div>
+<h2 class="proc-cat" data-cat="Flight">Flight <span class="count">5</span></h2>
+<div class="proc-list" data-cat="Flight">
+<details class="proc" data-title="climb"><summary><span>Climb</span><span class="src">p. 2</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Visually check airspace above and in front of flight path</span></div>
+<div class="step"><span class="snum">2.</span><span>Check engine instruments within limits</span></div>
+<div class="step"><span class="snum">3.</span><span>Propeller control set 5400 RPM</span></div>
+<div class="step"><span class="snum">4.</span><span>Pitch to climb attitude</span></div>
+<div class="step"><span class="snum">5.</span><span>As airspeed approaches 74 KIAS (Vy) smoothly apply full throttle</span></div>
+<div class="step"><span class="snum">6.</span><span>Trim as required</span></div>
+<div class="step"><span class="snum">7.</span><span>Maintain coordinated flight with rudder</span></div>
+<div class="step"><span class="snum">8.</span><span>In extended climbs deviate up to 30° left and right of track to enhance visual lookout and collision avoidance (maximum 15° angle of bank)</span></div>
+<div class="step"><span class="snum">9.</span><span>Accomplish CLIMB checklist</span></div>
+</div></details>
+<details class="proc" data-title="cruise climb"><summary><span>Cruise climb</span><span class="src">p. 2</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Visually check airspace clear above and in front of flight path</span></div>
+<div class="step"><span class="snum">2.</span><span>Check engine instruments within limits</span></div>
+<div class="step"><span class="snum">3.</span><span>Propeller control set 5400 RPM</span></div>
+<div class="step"><span class="snum">4.</span><span>Slight pitch to achieve 90 KIAS</span></div>
+<div class="step"><span class="snum">5.</span><span>Smoothly apply full throttle</span></div>
+<div class="step"><span class="snum">6.</span><span>Trim as required</span></div>
+<div class="step"><span class="snum">7.</span><span>Maintain coordinated flight with rudder</span></div>
+<div class="step"><span class="snum">8.</span><span>Accomplish CLIMB checklist</span></div>
+</div></details>
+<details class="proc" data-title="level off from climb"><summary><span>Level off from climb</span><span class="src">p. 2</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>± 20 ft before the desired level off altitude, pitch for horizontal flight</span></div>
+<div class="step"><span class="snum">2.</span><span>Maintain direction with rudder, no bank</span></div>
+<div class="step"><span class="snum">3.</span><span>Allow aircraft to accelerate to 100 KIAS</span></div>
+<div class="step"><span class="snum">4.</span><span>Readjust pitch and trim</span></div>
+<div class="step"><span class="snum">5.</span><span>Throttle slowly and smoothly reduce to 25” MAP</span></div>
+<div class="step"><span class="snum">6.</span><span>Propeller control set 5000 RPM</span></div>
+<div class="step"><span class="snum">7.</span><span>Cross check: Altitude, Pitch, Speed, Power Setting, Direction &amp; Track</span></div>
+<div class="step"><span class="snum">8.</span><span>Accomplish CRUISE checklist</span></div>
+</div></details>
+<details class="proc" data-title="descent"><summary><span>Descent</span><span class="src">p. 2</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Visually check airspace clear below and in front of flight path</span></div>
+<div class="step"><span class="snum">2.</span><span>Throttle slowly and smoothly reduce to 20” MAP (500’/min) or 15” MAP (1,000’/min)</span></div>
+<div class="step"><span class="snum">3.</span><span>Verify propeller control maximum 5000 RPM</span></div>
+<div class="step"><span class="snum">4.</span><span>Pitch to maintain 100 KIAS (standard descent at 500’/min)</span></div>
+<div class="step"><span class="snum">5.</span><span>Maintain direction with rudder</span></div>
+<div class="step"><span class="snum">6.</span><span>Readjust pitch and trim</span></div>
+<div class="step"><span class="snum">7.</span><span>Cross check: Altitude, Pitch, Speed, Power Setting, Direction &amp; Track</span></div>
+<div class="step"><span class="snum">8.</span><span>Accomplish DESCENT checklist</span></div>
+</div></details>
+<details class="proc" data-title="level off from descent"><summary><span>Level off from descent</span><span class="src">p. 3</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Verify propeller control 5000 RPM</span></div>
+<div class="step"><span class="snum">2.</span><span>± 20’ before desired altitude, set throttle to ±25” MAP</span></div>
+<div class="step"><span class="snum">3.</span><span>Pitch for horizontal flight</span></div>
+<div class="step"><span class="snum">4.</span><span>Maintain direction with rudder</span></div>
+<div class="step"><span class="snum">5.</span><span>Readjust pitch and trim</span></div>
+<div class="step"><span class="snum">6.</span><span>Cross check: Altitude, Pitch, Speed, Power Setting, Direction &amp; Track</span></div>
+<div class="step"><span class="snum">7.</span><span>Accomplish CRUISE checklist</span></div>
+</div></details>
+</div>
+<h2 class="proc-cat" data-cat="Airwork">Airwork <span class="count">13</span></h2>
+<div class="proc-list" data-cat="Airwork">
+<details class="proc" data-title="100 to 60 kt · clean"><summary><span>100 to 60 kt · clean</span><span class="src">p. 4</span></summary><div class="blocks">
+<p>Decelerate from 100 KIAS Cruise to 60 KIAS (Slow Flight Clean)</p>
+<div class="step"><span class="snum">1.</span><span>Throttle reduce to ±15” MAP</span></div>
+<div class="step"><span class="snum">2.</span><span>Maintain altitude and direction</span></div>
+<div class="step"><span class="snum">3.</span><span>Adjust trim</span></div>
+<div class="step"><span class="snum">4.</span><span>Below 70 KIAS, call “Propeller Full Forward” select Propeller full forward</span></div>
+<div class="step"><span class="snum">5.</span><span>Approaching 60 KIAS smoothly and slowly set throttle ±20” MAP</span></div>
+<div class="step"><span class="snum">6.</span><span>Adjust pitch for airspeed and throttle for altitude</span></div>
+</div></details>
+<details class="proc" data-title="60 to 100 kt · clean"><summary><span>60 to 100 kt · clean</span><span class="src">p. 4</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Throttle full power</span></div>
+<div class="step"><span class="snum">2.</span><span>Maintain altitude and direction</span></div>
+<div class="step"><span class="snum">3.</span><span>Adjust trim</span></div>
+<div class="step"><span class="snum">4.</span><span>Propeller Control 5400 RPM</span></div>
+<div class="step"><span class="snum">5.</span><span>Approaching 100 KIAS, set throttle 25” MAP &amp; Propeller control 5000 RPM</span></div>
+</div></details>
+<details class="proc" data-title="100 to 55 kt · landing"><summary><span>100 to 55 kt · landing</span><span class="src">p. 4</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Throttle reduce to ±15” MAP</span></div>
+<div class="step"><span class="snum">2.</span><span>Maintain altitude and direction</span></div>
+<div class="step"><span class="snum">3.</span><span>Adjust trim</span></div>
+<div class="step"><span class="snum">4.</span><span>At 75 KIAS call “Flaps 10” select Flaps 10</span></div>
+<div class="step"><span class="snum">5.</span><span>At 70 KIAS, call “Flaps 25” select Flaps 25</span></div>
+<div class="step"><span class="snum">6.</span><span>Below 70 KIAS, call “Propeller Full Forward” select Propeller full forward</span></div>
+<div class="step"><span class="snum">7.</span><span>Approaching 55 KIAS smoothly and slowly set throttle ±22” MAP</span></div>
+<div class="step"><span class="snum">8.</span><span>Adjust pitch for airspeed and throttle for altitude</span></div>
+</div></details>
+<details class="proc" data-title="55 to 100 kt · landing"><summary><span>55 to 100 kt · landing</span><span class="src">p. 4</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Throttle full power</span></div>
+<div class="step"><span class="snum">2.</span><span>Maintain altitude and direction</span></div>
+<div class="step"><span class="snum">3.</span><span>Call “Flaps 10” select Flaps 10</span></div>
+<div class="step"><span class="snum">4.</span><span>Adjust trim</span></div>
+<div class="step"><span class="snum">5.</span><span>Above 65 KIAS, call “Flaps UP” select Flaps UP</span></div>
+<div class="step"><span class="snum">6.</span><span>Adjust trim</span></div>
+<div class="step"><span class="snum">7.</span><span>Propeller Control 5400 RPM</span></div>
+<div class="step"><span class="snum">8.</span><span>Approaching 100 KIAS, set throttle 25” MAP &amp; Propeller control 5000 RPM</span></div>
+</div></details>
+<details class="proc" data-title="critically high airspeed (fi only)"><summary><span>Critically high airspeed (FI only)</span><span class="src">p. 4</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>ESP-X off</span></div>
+<div class="step"><span class="snum">2.</span><span>Throttle full power (monitor manifold pressure: max 28,5” at 5000 RPM)</span></div>
+<div class="step"><span class="snum">3.</span><span>Pitch down slightly below the horizon</span></div>
+<div class="step"><span class="snum">4.</span><span>When airspeed approaches red arc, throttle reduce power DO NOT EXCEED Vne RED LINE!!!</span></div>
+<div class="step"><span class="snum">5.</span><span>Smoothly and gently pitch up to (cruise) climb attitude</span></div>
+<div class="step"><span class="snum">6.</span><span>Propeller Control 5400 RPM</span></div>
+<div class="step"><span class="snum">7.</span><span>When speed approaches desired climb speed, throttle full power</span></div>
+<div class="step"><span class="snum">8.</span><span>Climb back to desired altitude using (cruise) climb procedures</span></div>
+<div class="step"><span class="snum">9.</span><span>ESP-X on</span></div>
+</div></details>
+<details class="proc" data-title="normal turns"><summary><span>Normal turns</span><span class="src">p. 5</span></summary><div class="blocks">
+<p>Normal turns Normal turns are turns up to 30° AOB VFR or rate 1 turn for simulated IFR operations. No power adjustments are needed to keep the speed constant during these turns.</p>
+<div class="step"><span class="snum">1.</span><span>Visually check airspace clear of flight path</span></div>
+<div class="step"><span class="snum">2.</span><span>Smoothly roll into 30° of bank, apply rudder to overcome adverse yaw</span></div>
+<div class="step"><span class="snum">3.</span><span>Check: Bank/ Slip / Pitch / VSI / Altitude</span></div>
+<div class="step"><span class="snum">4.</span><span>Roll out ½ of bank angle in degrees prior required heading</span></div>
+<div class="step"><span class="snum">5.</span><span>Cross check: Altitude, Pitch, Speed, Power Setting, Direction &amp; Track</span></div>
+</div></details>
+<details class="proc" data-title="climbing turns"><summary><span>Climbing turns</span><span class="src">p. 5</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Visually check airspace clear of flight path</span></div>
+<div class="step"><span class="snum">2.</span><span>Assume required climb speed and power settings</span></div>
+<div class="step"><span class="snum">3.</span><span>Smoothly roll into 15° of bank, apply rudder to overcome adverse yaw</span></div>
+<div class="step"><span class="snum">4.</span><span>Check: Bank/ Slip / Pitch / VSI / Altitude</span></div>
+<div class="step"><span class="snum">5.</span><span>Roll out ½ of bank angle in degrees prior required heading</span></div>
+<div class="step"><span class="snum">6.</span><span>Continue climb or maintain altitude and accelerate to cruise speed</span></div>
+<div class="step"><span class="snum">7.</span><span>Adjust Trim</span></div>
+<div class="step"><span class="snum">8.</span><span>Cross check: Altitude, Pitch, Speed, Power Setting, Direction &amp; Track</span></div>
+</div></details>
+<details class="proc" data-title="descending turns"><summary><span>Descending turns</span><span class="src">p. 5</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Visually check airspace clear of flight path</span></div>
+<div class="step"><span class="snum">2.</span><span>Assume required descent speed and power settings</span></div>
+<div class="step"><span class="snum">3.</span><span>Smoothly roll into 30° of bank, apply rudder to overcome adverse yaw</span></div>
+<div class="step"><span class="snum">4.</span><span>Check: Bank/ Slip / Pitch / VSI / Altitude</span></div>
+<div class="step"><span class="snum">5.</span><span>Roll out ½ of bank angle in degrees prior required heading</span></div>
+<div class="step"><span class="snum">6.</span><span>Continue descent or maintain altitude and accelerate to cruise speed</span></div>
+<div class="step"><span class="snum">7.</span><span>Adjust Trim</span></div>
+<div class="step"><span class="snum">8.</span><span>Cross check: Altitude, Pitch, Speed, Power Setting, Direction &amp; Track</span></div>
+</div></details>
+<details class="proc" data-title="steep turns"><summary><span>Steep turns</span><span class="src">p. 5</span></summary><div class="blocks">
+<p>Steep turns are characterized by:</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>360° coordinated turn</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Constant bank angle of 45°</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Constant altitude</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Constant airspeed, 100KIAS ±27” MAP and 5000 RPM</span></div>
+<div class="step"><span class="snum">1.</span><span>ESP-X off</span></div>
+<div class="step"><span class="snum">2.</span><span>Fuel selector fullest tank, fuel pump ON</span></div>
+<div class="step"><span class="snum">3.</span><span>Visually check airspace left and right clear of flight path</span></div>
+<div class="step"><span class="snum">4.</span><span>Smoothly roll into 45° of bank, apply rudder to overcome adverse yaw</span></div>
+<div class="step"><span class="snum">5.</span><span>When passing 30° of bank, throttle increase power by 1-2” MAP</span></div>
+<div class="step"><span class="snum">6.</span><span>Check: Bank/ VSI/ Slip / Pitch / Altitude</span></div>
+<div class="step"><span class="snum">7.</span><span>Roll out ½ of bank angle in degrees (±20°) prior required heading</span></div>
+<div class="step"><span class="snum">8.</span><span>Throttle decrease power by 1-2” MAP to ±25” MAP</span></div>
+<div class="step"><span class="snum">9.</span><span>Cross check: Altitude, Pitch, Speed, Power Setting, Direction &amp; Track</span></div>
+<div class="step"><span class="snum">10.</span><span>Fuel pump OFF</span></div>
+<div class="step"><span class="snum">11.</span><span>ESP-X on</span></div>
+</div></details>
+<details class="proc" data-title="spiral dive entry &amp; recovery (fi only)"><summary><span>Spiral dive entry &amp; recovery (FI only)</span><span class="src">p. 6</span></summary><div class="blocks">
+<h3>Entry</h3>
+<p>The FI will bring the airplane in a spiral dive position (out of view for the student).</p>
+<div class="step"><span class="snum">1.</span><span>ESP-X off</span></div>
+<div class="step"><span class="snum">2.</span><span>Visually check airspace clear of flight path</span></div>
+<div class="step"><span class="snum">3.</span><span>Start a steep turn with 60° of bank</span></div>
+<div class="step"><span class="snum">4.</span><span>Lower nose gently below the horizon</span></div>
+<div class="step"><span class="snum">5.</span><span>Apply gentle backpressure on the stick while maintaining the steep turn</span></div>
+<div class="step"><span class="snum">6.</span><span>Notice the increase of airspeed and G force</span></div>
+<div class="step"><span class="snum">7.</span><span>FI calls “Recover”</span></div>
+<p>The student calls “Upset, My Controls”. The first part “Upset” is called by the student to confirm that the situation is recognized. The second part “My Controls” is called by the student to indicate initiation of the recovery. An upset may result in a startle and surprise. If the student does not make the calls in a reasonable time, the instructor will make the call and take over controls and recover the aircraft .</p>
+<h3>Recovery</h3>
+<div class="step"><span class="snum">1.</span><span>Unload the aircraft</span></div>
+<div class="step"><span class="snum">2.</span><span>Roll out coordinated and simultaneously close the throttle</span></div>
+<div class="step"><span class="snum">3.</span><span>Check airspeed &lt; Vno</span></div>
+<div class="step"><span class="snum">4.</span><span>Gently pull out of the dive wings level</span></div>
+<div class="step"><span class="snum">5.</span><span>Throttle full power when passing through the horizon</span></div>
+<div class="step"><span class="snum">6.</span><span>Climb back to the desired altitude using normal climb procedures</span></div>
+<div class="step"><span class="snum">7.</span><span>ESP-X on</span></div>
+</div></details>
+<details class="proc" data-title="unusual attitudes · briefing"><summary><span>Unusual attitudes · briefing</span><span class="src">p. 7</span></summary><div class="blocks">
+<p>An unusual attitude is any attitude that is different from the one the pilot intended the airplane to be in. This does not mean the attitude is extreme, but almost certainly that the pilot is disorientated or has lost control of the airplane in some way. A lways take prompt recovery action. As a rule of thumb for the B23 aircraft, an unusual attitude is considered a pitch attitude &gt;10° nose high or &lt;10° nose low as well as bank angles exceeding 45° or any combination of these two. The exercise should be flown in VMC or simulated IMC and during daylight only for LAPL and PPL syllabi. Select the ESP-X as required. The FI will bring the airplane in an unusual attitude (out of view for the student). This is normally achieved with the student closing their eyes. When the FI calls “Recover”, the student opens their eyes and initiates the recovery. When in view the student calls “Upset, My Controls”. The first part “Upset” is called by the student to confirm that the situation is recognized. The second part “My Controls” is called by the student to indicate initiation of the recovery. An upset may result in a startle and surprise. If the student does not make the calls in a reasonable time, the instructor will make the call and take over controls and initiate the recovery. Make a deliberate recovery and bring the airplane back into a stabilized level flight attitude.</p>
+</div></details>
+<details class="proc" data-title="upset · nose low"><summary><span>Upset · nose low</span><span class="src">p. 7</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Unload</span></div>
+<div class="step"><span class="snum">2.</span><span>Roll out coordinated</span></div>
+<div class="step"><span class="snum">3.</span><span>Simultaneously close the throttle</span></div>
+<div class="step"><span class="snum">4.</span><span>Check speed &lt;Vno</span></div>
+<div class="step"><span class="snum">5.</span><span>Pull gently out of the dive,wings level</span></div>
+<div class="step"><span class="snum">6.</span><span>Full throttle when nose is passing the horizon</span></div>
+<div class="step"><span class="snum">7.</span><span>Climb back to desired altitude</span></div>
+</div></details>
+<details class="proc" data-title="upset · nose high"><summary><span>Upset · nose high</span><span class="src">p. 7</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Unload</span></div>
+<div class="step"><span class="snum">2.</span><span>If needed, roll or maintain bank angle to 60° maximum</span></div>
+<div class="step"><span class="snum">3.</span><span>Throttle as needed (at very low speed, increasing power might be required, an upward pitch tendency can be expected when adding power)</span></div>
+<div class="step"><span class="snum">4.</span><span>As the nose passes through the horizon, check for increasing airspeed</span></div>
+<div class="step"><span class="snum">5.</span><span>Roll out coordinated, wings level</span></div>
+<div class="step"><span class="snum">6.</span><span>Smoothly pull out of dive and set climb attitude</span></div>
+<div class="step"><span class="snum">7.</span><span>Throttle full power</span></div>
+<div class="step"><span class="snum">8.</span><span>Climb back to the desired altitude</span></div>
+</div></details>
+</div>
+<h2 class="proc-cat" data-cat="Stalls">Stalls <span class="count">11</span></h2>
+<div class="proc-list" data-cat="Stalls">
+<details class="proc" data-title="stall exercise · briefing"><summary><span>Stall exercise · briefing</span><span class="src">p. 8</span></summary><div class="blocks">
+<p>An airplane may be stalled in any attitude (nose high, nose low, high or low angle of bank) or any airspeed (turning, accelerated stall). It is not always intuitively obvious that the airplane is stalled. An airplane stall is characterized by one or more of the following conditions:</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>stall warning</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>buffeting</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>lack of pitch authority</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>lack of roll control</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>inability to arrest descent rate.</span></div>
+<h3>Briefing</h3>
+<p>Prior to the stall exercise the FI or student shall give a briefing containing the following items:</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>type of stall</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>altitude to maintain and regain</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>when the recovery is initiated</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Full Stall</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Recover at nose and/or wing drop, excessive rate of descent, or</span></div>
+<p>when elevator control is lost whichever occurs first</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>Approach to Stall in the landing configuration</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Recovery speed: at the bottom white arc with flaps landing, stall</span></div>
+<p>warning or buffet (whichever comes first)</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>Approach to stall clean /flaps take-off</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Recovery speed: at the bottom of the green/white arc, stall</span></div>
+<p>warning or buffet (whichever comes first)</p>
+<h3>Calls</h3>
+<p>When approaching a stall or when stalled the student calls “Stall, My Controls”. The first call “Stall” is made by the student to confirm that the situation is recognized. The second call “My Controls” is made by the student to indicate initiation of recovery. A(n) (approach to) stall may result in a startle and surprise. If the student does not make the calls in a reasonable time, the instructor will make the call and take over controls. In the case of a Full Stall being conducted, the student will call “Continue” when the stall warning initially sounds. When the conditions for recovery from a Full Stall are met (nose and/or wing dip or (excessive) rate of descent with full back pressure), the student will call “Stall, My Controls” and proceed with the recovery as described above.</p>
+</div></details>
+<details class="proc" data-title="pre-stall checks"><summary><span>Pre-stall checks</span><span class="src">p. 9</span></summary><div class="blocks">
+<p>Before starting the stall exercise, the Pre-stall Checks shall be accomplished. The checks consist of two parts, an inside check and an outside check. For subsequent stalls, the outside part of the pre-stall checks shall be accomplished prior to each stall exercise.</p>
+<h3>Inside Check</h3>
+<div class="step"><span class="snum">1.</span><span>Loose objects  — Stowed &amp; secure</span></div>
+<div class="step"><span class="snum">2.</span><span>Seat belts — Fastened &amp; secure</span></div>
+<div class="step"><span class="snum">3.</span><span>Fuel selector — Fullest tank</span></div>
+<div class="step"><span class="snum">4.</span><span>Fuel pump — ON</span></div>
+<div class="step"><span class="snum">5.</span><span>Autopilot &amp; Flight Director — OFF</span></div>
+<div class="step"><span class="snum">6.</span><span>ESP-X — OFF</span></div>
+<div class="step"><span class="snum">7.</span><span>Engine instruments — Check within limits</span></div>
+<h3>Outside Check (APOS)</h3>
+<div class="step"><span class="snum">1.</span><span>Altitude — Checked</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Check minimum altitude for recovery (2,000 AGL with FI, 3,000</span></div>
+<p>AGL solo)</p>
+<div class="step"><span class="snum">2.</span><span>Position  — Checked</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Check suitability and safety of position</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Not above:</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Build up areas</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Harbors or industrial areas</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Airports or CTR’s</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Extended water areas</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>4/8 or more cloud coverage</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Other traffic</span></div>
+<div class="step"><span class="snum">3.</span><span>Orientation  — Checked</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Check your geographical position as a reference by use of</span></div>
+<p>landmarks, clouds, etc.</p>
+<div class="step"><span class="snum">4.</span><span>Sky Clear</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Ensure there is no conflicting traffic by making clearing turns.</span></div>
+<p>Make a 90° clearing turn and reverse direction 90° or make a 180° clearing turn. Call “Pre-stall Checks Complete”</p>
+</div></details>
+<details class="proc" data-title="post-stall checks"><summary><span>Post-stall checks</span><span class="src">p. 9</span></summary><div class="blocks">
+<p>After the stall exercises have been completed, perform the Post-stall Checks. In principle this is the inside and outside checks but then accomplished in reverse switch actions. Call “Post-stall Checks Complete”</p>
+</div></details>
+<details class="proc" data-title="approach to stall · clean"><summary><span>Approach to stall · clean</span><span class="src">p. 10</span></summary><div class="blocks">
+<p>Approach to stall in the clean configuration</p>
+<h3>Exercise</h3>
+<div class="step"><span class="snum">1.</span><span>Confirm pre-stall checks completed</span></div>
+<div class="step"><span class="snum">2.</span><span>Select outside reference point or heading</span></div>
+<div class="step"><span class="snum">3.</span><span>Throttle 18” MAP</span></div>
+<div class="step"><span class="snum">4.</span><span>When airspeed &lt;70 KIAS</span></div>
+<div class="step sub"><span class="snum">a.</span><span>Call “Propeller Full Forward” and select propeller Full Forward</span></div>
+<div class="step"><span class="snum">5.</span><span>Throttle Idle</span></div>
+<div class="step"><span class="snum">6.</span><span>Maintain altitude, do not trim below 75 KIAS</span></div>
+<div class="step"><span class="snum">7.</span><span>Maintain direction and track with rudder, maintain ailerons neutral</span></div>
+<div class="step"><span class="snum">8.</span><span>Elevator smoothly back to maintain altitude while airspeed decreases</span></div>
+<div class="step"><span class="snum">9.</span><span>Recover on first indication of stall warning, buffet or airspeed at the bottom of the green arc</span></div>
+<h3>Recovery</h3>
+<div class="step"><span class="snum">1.</span><span>Call “Stall, My Controls” and simultaneously pitch down below glide attitude to decrease Angle of Attack</span></div>
+<div class="step"><span class="snum">2.</span><span>Maintain direction with rudder</span></div>
+<div class="step"><span class="snum">3.</span><span>Check for increasing airspeed</span></div>
+<div class="step"><span class="snum">4.</span><span>Smoothly pull out of the dive while simultaneously moving the throttle to full power as the nose passes through the horizon</span></div>
+<div class="step"><span class="snum">5.</span><span>Adjust pitch to climb attitude (74 KIAS VY)</span></div>
+<div class="step"><span class="snum">6.</span><span>Propeller Control 5400 RPM</span></div>
+<div class="step"><span class="snum">7.</span><span>Climb back to required altitude</span></div>
+<div class="step"><span class="snum">8.</span><span>Pitch for cruise attitude and accelerate to 100 KIAS</span></div>
+<div class="step"><span class="snum">9.</span><span>Throttle 25” MAP, Propeller control 5000 RPM</span></div>
+</div></details>
+<details class="proc" data-title="approach to stall · climbing turn"><summary><span>Approach to stall · climbing turn</span><span class="src">p. 10</span></summary><div class="blocks">
+<h3>Exercise</h3>
+<div class="step"><span class="snum">1.</span><span>Confirm pre-stall checks completed</span></div>
+<div class="step"><span class="snum">2.</span><span>Call “Propeller Full Forward” and select propeller Full Forward</span></div>
+<div class="step"><span class="snum">3.</span><span>Pitch for normal climb attitude</span></div>
+<div class="step"><span class="snum">4.</span><span>Start climbing turn with 15° of bank</span></div>
+<div class="step"><span class="snum">5.</span><span>Slowly raise the nose until airspeed bleeds off</span></div>
+<div class="step"><span class="snum">6.</span><span>Recover on first indication of stall warning, buffet or airspeed at the bottom of the green arc.</span></div>
+<h3>Recovery</h3>
+<div class="step"><span class="snum">1.</span><span>Call “Stall, My Controls” and simultaneously lower the nose</span></div>
+<div class="step"><span class="snum">2.</span><span>Roll out of the turn</span></div>
+<div class="step"><span class="snum">3.</span><span>Descend or climb to desired altitude</span></div>
+<div class="step"><span class="snum">4.</span><span>When at desired altitude, pitch for cruise attitude and accelerate to 100 KIAS</span></div>
+<div class="step"><span class="snum">5.</span><span>Throttle 25” MAP, Propeller control 5000 RPM</span></div>
+</div></details>
+<details class="proc" data-title="full stall · with power"><summary><span>Full stall · with power</span><span class="src">p. 11</span></summary><div class="blocks">
+<h3>Exercise</h3>
+<div class="step"><span class="snum">1.</span><span>Confirm pre-stall checks completed</span></div>
+<div class="step"><span class="snum">2.</span><span>Select outside reference point or heading</span></div>
+<div class="step"><span class="snum">3.</span><span>Throttle 18” MAP</span></div>
+<div class="step"><span class="snum">4.</span><span>When airspeed &lt;70 KIAS</span></div>
+<div class="step sub"><span class="snum">a.</span><span>Call “Propeller Full Forward” and select propeller Full Forward</span></div>
+<div class="step"><span class="snum">5.</span><span>Throttle Idle</span></div>
+<div class="step"><span class="snum">6.</span><span>Maintain altitude, do not trim below 75 KIAS</span></div>
+<div class="step"><span class="snum">7.</span><span>Maintain direction and track with rudder, maintain ailerons neutral</span></div>
+<div class="step"><span class="snum">8.</span><span>Elevator smoothly back to maintain altitude while airspeed decreases</span></div>
+<div class="step"><span class="snum">9.</span><span>When stall warning sounds call “Continue” and maintain elevator back pressure</span></div>
+<div class="step"><span class="snum">10.</span><span>Recover at nose and/or wing drop, excessive rate of descent, or when elevator control is lost whichever occurs first</span></div>
+<h3>Recovery</h3>
+<div class="step"><span class="snum">1.</span><span>Call “Stall, My Controls” and simultaneously pitch down below glide attitude to decrease Angle of Attack</span></div>
+<div class="step"><span class="snum">2.</span><span>Maintain direction with rudder</span></div>
+<div class="step"><span class="snum">3.</span><span>Check for increasing airspeed</span></div>
+<div class="step"><span class="snum">4.</span><span>Smoothly pull out of the dive while simultaneously moving the throttle to full power as the nose passes through the horizon</span></div>
+<div class="step"><span class="snum">5.</span><span>Adjust pitch to climb attitude (74 KIAS VY)</span></div>
+<div class="step"><span class="snum">6.</span><span>Propeller Control 5400 RPM</span></div>
+<div class="step"><span class="snum">7.</span><span>Climb back to required altitude</span></div>
+<div class="step"><span class="snum">8.</span><span>Pitch for cruise attitude and accelerate to 100 KIAS</span></div>
+<div class="step"><span class="snum">9.</span><span>Throttle 25” MAP, Propeller control 5000 RPM</span></div>
+</div></details>
+<details class="proc" data-title="full stall · without power"><summary><span>Full stall · without power</span><span class="src">p. 11–12</span></summary><div class="blocks">
+<h3>Exercise</h3>
+<div class="step"><span class="snum">1.</span><span>Confirm pre-stall checks completed</span></div>
+<div class="step"><span class="snum">2.</span><span>Select outside reference point or heading</span></div>
+<div class="step"><span class="snum">3.</span><span>Throttle 18” MAP</span></div>
+<div class="step"><span class="snum">4.</span><span>When airspeed &lt;70 KIAS</span></div>
+<div class="step sub"><span class="snum">a.</span><span>Call “Propeller Full Forward” and select propeller Full Forward</span></div>
+<div class="step"><span class="snum">5.</span><span>Throttle Idle</span></div>
+<div class="step"><span class="snum">6.</span><span>Maintain altitude, do not trim below 75 KIAS</span></div>
+<div class="step"><span class="snum">7.</span><span>Maintain direction and track with rudder, maintain ailerons neutral</span></div>
+<div class="step"><span class="snum">8.</span><span>Elevator smoothly back to maintain altitude while airspeed decreases</span></div>
+<div class="step"><span class="snum">9.</span><span>When stall warning sounds call “Continue” and maintain elevator back pressure</span></div>
+<div class="step"><span class="snum">10.</span><span>Recover at nose and/or wing drop, excessive rate of descent, or when elevator control is lost whichever occurs first</span></div>
+<h3>Recovery</h3>
+<div class="step"><span class="snum">1.</span><span>Call “Stall, My Controls” and simultaneously pitch down below glide attitude to decrease Angle of Attack</span></div>
+<div class="step"><span class="snum">2.</span><span>Maintain direction with rudder</span></div>
+<div class="step"><span class="snum">3.</span><span>Check for increasing airspeed</span></div>
+<div class="step"><span class="snum">4.</span><span>Adjust pitch to glide attitude to maintain 67 KIAS</span></div>
+<div class="step"><span class="snum">5.</span><span>Once established in the glide, the exercise is terminated at the direction of the FI</span></div>
+<div class="step"><span class="snum">6.</span><span>Smoothly add full power</span></div>
+<div class="step"><span class="snum">7.</span><span>Propeller Control 5400 RPM</span></div>
+<div class="step"><span class="snum">8.</span><span>Climb back to required altitude</span></div>
+<div class="step"><span class="snum">9.</span><span>Pitch for cruise attitude and accelerate to 100 KIAS</span></div>
+<div class="step"><span class="snum">10.</span><span>Throttle 25” MAP, Propeller control 5000 RPM</span></div>
+</div></details>
+<details class="proc" data-title="approach to stall · approach flaps"><summary><span>Approach to stall · approach flaps</span><span class="src">p. 12</span></summary><div class="blocks">
+<p>Approach to stall in the approach configuration</p>
+<h3>Exercise</h3>
+<div class="step"><span class="snum">1.</span><span>Confirm pre-stall checks completed</span></div>
+<div class="step"><span class="snum">2.</span><span>Select outside reference point or heading</span></div>
+<div class="step"><span class="snum">3.</span><span>Throttle 18” MAP</span></div>
+<div class="step"><span class="snum">4.</span><span>When airspeed &lt;70 KIAS</span></div>
+<div class="step sub"><span class="snum">a.</span><span>Call “Flaps 10” select Flaps 10</span></div>
+<div class="step sub"><span class="snum">b.</span><span>Call “Propeller Full Forward” and select propeller Full Forward</span></div>
+<div class="step"><span class="snum">5.</span><span>Throttle Idle</span></div>
+<div class="step"><span class="snum">6.</span><span>Maintain altitude, do not trim below 75 KIAS</span></div>
+<div class="step"><span class="snum">7.</span><span>Maintain direction and track with rudder, maintain ailerons neutral</span></div>
+<div class="step"><span class="snum">8.</span><span>Elevator smoothly back to maintain altitude while airspeed decreases</span></div>
+<div class="step"><span class="snum">9.</span><span>Recover on first indication of stall warning, buffet or airspeed at the bottom of the white arc.</span></div>
+<h3>Recovery</h3>
+<div class="step"><span class="snum">1.</span><span>Call “Stall, My Controls” and simultaneously pitch down below glide attitude to decrease Angle of Attack</span></div>
+<div class="step"><span class="snum">2.</span><span>Maintain direction with rudder</span></div>
+<div class="step"><span class="snum">3.</span><span>Check for increasing airspeed</span></div>
+<div class="step"><span class="snum">4.</span><span>Smoothly pull out of the dive while simultaneously moving the throttle to full power as the nose passes through the horizon</span></div>
+<div class="step"><span class="snum">5.</span><span>Adjust pitch to climb attitude (74 KIAS VY)</span></div>
+<div class="step"><span class="snum">6.</span><span>Once established in climb, call “Flaps UP” select Flaps UP</span></div>
+<div class="step"><span class="snum">7.</span><span>Propeller Control 5400 RPM</span></div>
+<div class="step"><span class="snum">8.</span><span>Climb back to required altitude</span></div>
+<div class="step"><span class="snum">9.</span><span>Pitch for cruise attitude and accelerate to 100 KIAS</span></div>
+<div class="step"><span class="snum">10.</span><span>Throttle 25” MAP, Propeller control 5000 RPM</span></div>
+</div></details>
+<details class="proc" data-title="approach to stall · descending turn"><summary><span>Approach to stall · descending turn</span><span class="src">p. 13</span></summary><div class="blocks">
+<h3>Exercise</h3>
+<div class="step"><span class="snum">1.</span><span>Confirm pre-stall checks completed</span></div>
+<div class="step"><span class="snum">2.</span><span>Select outside reference point or heading</span></div>
+<div class="step"><span class="snum">3.</span><span>Throttle 18” MAP</span></div>
+<div class="step"><span class="snum">4.</span><span>When airspeed &lt;70 KIAS</span></div>
+<div class="step sub"><span class="snum">a.</span><span>Call “Flaps 10” select Flaps 10</span></div>
+<div class="step sub"><span class="snum">b.</span><span>Call “Propeller Full Forward” and select propeller Full Forward</span></div>
+<div class="step"><span class="snum">5.</span><span>Start a descending turn with 20° of bank</span></div>
+<div class="step"><span class="snum">6.</span><span>Throttle Idle</span></div>
+<div class="step"><span class="snum">7.</span><span>Slowly raise the nose until airspeed bleeds off</span></div>
+<div class="step"><span class="snum">8.</span><span>Recover on first indication of stall warning, buffet or airspeed at the bottom of the white arc.</span></div>
+<h3>Recovery</h3>
+<div class="step"><span class="snum">1.</span><span>Call “Stall, My Controls” and simultaneously lower the nose and pitch down for correct descent attitude</span></div>
+<div class="step"><span class="snum">2.</span><span>Smoothly roll out of the turn using rudder</span></div>
+<div class="step"><span class="snum">3.</span><span>Check for increasing airspeed</span></div>
+<div class="step"><span class="snum">4.</span><span>Smoothly pull out of the dive while simultaneously moving the throttle to full power as the nose passes through the horizon</span></div>
+<div class="step"><span class="snum">5.</span><span>Adjust pitch to climb attitude (74 KIAS VY)</span></div>
+<div class="step"><span class="snum">6.</span><span>Once established in climb, call “Flaps UP” select Flaps UP</span></div>
+<div class="step"><span class="snum">7.</span><span>Propeller Control 5400 RPM</span></div>
+<div class="step"><span class="snum">8.</span><span>Climb back to required altitude</span></div>
+<div class="step"><span class="snum">9.</span><span>Pitch for cruise attitude and accelerate to 100 KIAS</span></div>
+<div class="step"><span class="snum">10.</span><span>Throttle 25” MAP, Propeller control 5000 RPM</span></div>
+</div></details>
+<details class="proc" data-title="approach to stall · landing flaps"><summary><span>Approach to stall · landing flaps</span><span class="src">p. 13–14</span></summary><div class="blocks">
+<h3>Exercise</h3>
+<div class="step"><span class="snum">1.</span><span>Confirm pre-stall checks completed</span></div>
+<div class="step"><span class="snum">2.</span><span>Select outside reference point or heading</span></div>
+<div class="step"><span class="snum">3.</span><span>Throttle 18” MAP</span></div>
+<div class="step"><span class="snum">4.</span><span>When airspeed &lt;70 KIAS</span></div>
+<div class="step sub"><span class="snum">a.</span><span>Call “Flaps 10” select Flaps 10</span></div>
+<div class="step sub"><span class="snum">b.</span><span>Call “Propeller Full Forward” and select propeller Full Forward</span></div>
+<div class="step sub"><span class="snum">c.</span><span>Call “Flaps 25” select Flaps 25</span></div>
+<div class="step"><span class="snum">5.</span><span>Maintain altitude, do not trim below 75 KIAS</span></div>
+<div class="step"><span class="snum">6.</span><span>Throttle Idle</span></div>
+<div class="step"><span class="snum">7.</span><span>Maintain direction and track with rudder, maintain ailerons neutral</span></div>
+<div class="step"><span class="snum">8.</span><span>Elevator smoothly back to maintain altitude while airspeed decreases</span></div>
+<div class="step"><span class="snum">9.</span><span>Recover on first indication of stall warning, buffet or airspeed at the bottom of the white arc.</span></div>
+<h3>Recovery</h3>
+<div class="step"><span class="snum">1.</span><span>Call “Stall, My Controls” and simultaneously pitch down (level flight attitude) and select throttle full power</span></div>
+<div class="step"><span class="snum">2.</span><span>Call “Flaps 10” select Flaps 10</span></div>
+<div class="step"><span class="snum">3.</span><span>Maintain direction with rudder</span></div>
+<div class="step"><span class="snum">4.</span><span>Check for increasing airspeed</span></div>
+<div class="step"><span class="snum">5.</span><span>Above 74 KIAS VY call “Flaps UP” select Flaps UP</span></div>
+<div class="step"><span class="snum">6.</span><span>Propeller Control 5400 RPM</span></div>
+<div class="step"><span class="snum">7.</span><span>Climb back to required altitude</span></div>
+<div class="step"><span class="snum">8.</span><span>Pitch for cruise attitude and accelerate to 100 KIAS</span></div>
+<div class="step"><span class="snum">9.</span><span>Throttle 25” MAP, Propeller control 5000 RPM</span></div>
+</div></details>
+<details class="proc" data-title="full stall · landing flaps"><summary><span>Full stall · landing flaps</span><span class="src">p. 14</span></summary><div class="blocks">
+<h3>Exercise</h3>
+<div class="step"><span class="snum">1.</span><span>Confirm pre-stall checks completed</span></div>
+<div class="step"><span class="snum">2.</span><span>Select outside reference point or heading</span></div>
+<div class="step"><span class="snum">3.</span><span>Throttle 18” MAP</span></div>
+<div class="step"><span class="snum">4.</span><span>When airspeed &lt;75 KIAS</span></div>
+<div class="step sub"><span class="snum">a.</span><span>Call “Flaps 10” select Flaps 10</span></div>
+<div class="step"><span class="snum">5.</span><span>When airspeed &lt;75 KIAS</span></div>
+<div class="step sub"><span class="snum">a.</span><span>Call “Flaps 25” select Flaps 25</span></div>
+<div class="step sub"><span class="snum">b.</span><span>Call “Propeller Full Forward” and select propeller Full Forward</span></div>
+<div class="step"><span class="snum">6.</span><span>Maintain altitude, do not trim below 75 KIAS</span></div>
+<div class="step"><span class="snum">7.</span><span>Throttle Idle</span></div>
+<div class="step"><span class="snum">8.</span><span>Maintain direction and track with rudder, maintain ailerons neutral</span></div>
+<div class="step"><span class="snum">9.</span><span>Elevator smoothly back to maintain altitude while airspeed decreases</span></div>
+<div class="step"><span class="snum">10.</span><span>When stall warning sounds, call “Continue” and maintain elevator back pressure</span></div>
+<div class="step"><span class="snum">11.</span><span>Recover at nose and/or wing drop, excessive rate of descent, or when elevator control is lost whichever occurs first</span></div>
+<h3>Recovery</h3>
+<div class="step"><span class="snum">1.</span><span>Call “Stall, My Controls” and simultaneously pitch down to glide attitude to reduce Angle of Attack and break the stall</span></div>
+<div class="step"><span class="snum">2.</span><span>Smoothly set throttle to full power</span></div>
+<div class="step"><span class="snum">3.</span><span>Smoothly pitch the nose to the horizon</span></div>
+<div class="step"><span class="snum">4.</span><span>Call “Flaps 10” select Flaps 10</span></div>
+<div class="step"><span class="snum">5.</span><span>Maintain direction with rudder</span></div>
+<div class="step"><span class="snum">6.</span><span>Check for increasing airspeed</span></div>
+<div class="step"><span class="snum">7.</span><span>Above 74 KIAS VY call “Flaps UP” select Flaps UP</span></div>
+<div class="step"><span class="snum">8.</span><span>Propeller Control 5400 RPM</span></div>
+<div class="step"><span class="snum">9.</span><span>Climb back to required altitude</span></div>
+<div class="step"><span class="snum">10.</span><span>Pitch for cruise attitude and accelerate to 100 KIAS</span></div>
+<div class="step"><span class="snum">11.</span><span>Throttle 25” MAP, Propeller control 5000 RPM</span></div>
+</div></details>
+</div>
+<h2 class="proc-cat" data-cat="Landing">Landing <span class="count">11</span></h2>
+<div class="proc-list" data-cat="Landing">
+<details class="proc" data-title="standard circuit"><summary><span>Standard circuit</span><span class="src">p. 15</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Climbing turn to crosswind after passing 500 ft (max 15° bank)</span></div>
+<div class="step"><span class="snum">2.</span><span>Climb to circuit altitude and level off</span></div>
+<div class="step"><span class="snum">3.</span><span>Carburetor heat ON only when OAT &lt;10 °C</span></div>
+<div class="step"><span class="snum">4.</span><span>Throttle ± 22” MAP, propeller 5000 RPM, 80 KIAS</span></div>
+<div class="step"><span class="snum">5.</span><span>Look out and turn to downwind (30° bank)</span></div>
+<div class="step"><span class="snum">6.</span><span>Check:</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Incoming traffic</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Altitude</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Distance to the runway</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Ground track and wind</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Speed 80 KIAS (adjust MAP to maintain 80 KIAS)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Downwind checks:</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Brakes — Checked</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Fuel selector — Fullest tank</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Carburetor heat —  ON only when OAT &lt;10 °C</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Fuel pump — ON</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Autopilot &amp; Flight Director….OFF</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Crosswind — Within limits</span></div>
+<div class="step"><span class="snum">7.</span><span>Turn to base leg when runway is 45° behind</span></div>
+<div class="step"><span class="snum">8.</span><span>Reduce throttle to ± 15” MAP after turning base</span></div>
+<div class="step"><span class="snum">9.</span><span>Call “Flaps 10” select Flaps 10</span></div>
+<div class="step"><span class="snum">10.</span><span>Start descent, adjust trim</span></div>
+<div class="step"><span class="snum">11.</span><span>Pitch for 70 KIAS</span></div>
+<div class="step"><span class="snum">12.</span><span>Turn to final with ± 20°, maximum 30° of bank</span></div>
+<div class="step"><span class="snum">13.</span><span>Call “Flaps 25” select Flaps 25</span></div>
+<div class="step"><span class="snum">14.</span><span>Pitch for 65 KIAS</span></div>
+<div class="step"><span class="snum">15.</span><span>Adjust trim</span></div>
+<div class="step"><span class="snum">16.</span><span>Establish 3° glide path</span></div>
+<div class="step"><span class="snum">17.</span><span>On short final call “Propeller full forward” &amp; select Propeller Full forward</span></div>
+<div class="step"><span class="snum">18.</span><span>On short final call “Carb heat off” &amp; select carb heat off (if on)</span></div>
+<div class="step"><span class="snum">19.</span><span>Call “Landing Checklist” &amp; accomplish the LANDING CHECKLIST</span></div>
+</div></details>
+<details class="proc" data-title="landing technique · briefing"><summary><span>Landing technique · briefing</span><span class="src">p. 16</span></summary><div class="blocks">
+<p>Flaps in LDG configuration (Flaps 25) is the normal landing flap position. A lower flaps setting may be used for landing when taking a higher V REF into account, if applicable. A landing with the flaps in another flap position than the LDG configuration should be briefed as early as possible to avoid confusion. A normal glideslope angle is 3°. Since EACM training operations takes place at controlled and uncontrolled airports, two types of normal VFR approaches (besides special maneuvers) exist:</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>PAPI, or other visual glideslope indication available: training landings will be</span></div>
+<p>performed in the touchdown zone to aid in proper 3° glidepath angle recognition.</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>No visual glideslope system available: training landings will be performed with</span></div>
+<p>a 3° glidepath landing at the beginning of the runway or in touchdown zone, if available. To ensure a safe threshold crossing, the minimum acceptable glideslope angle is 2,5°, resulting in an acceptable glideslope height over the threshold. Higher angles than 3° are acceptable when the following factors are taken into account: - Steep approaches require an earlier transition to a flare; - Close watch on correct airspeeds is mandatory. A low speed can result in a hard landing. A high speed can result in a long flare.</p>
+</div></details>
+<details class="proc" data-title="flare, touchdown &amp; roll-out"><summary><span>Flare, touchdown &amp; roll-out</span><span class="src">p. 16–17</span></summary><div class="blocks">
+<p>Initiate the flare (stop the descent rate) when the main gear is approximately 2 meters above the runway by increasing the pitch attitude. A smooth power reduction to idle also assists in controlling the natural nose-down pitch change associated with power reduction. Hold sufficient back pressure on the stick to keep the pitch attitude constant as the airspeed decreases. Avoid rapid control column movements during the flare. If the flare is too abrupt and power is excessive near touchdown, the airplane tends to float in ground effect. Do not allow the airplane to float; fly the airplane onto the runway. During flare-out gently set attitude to take-off position, touchdown on main wheels first. Guard the nose wheel by maintaining backpressure on the stick after touchdown. When stable, slowly release the backpressure and let the nose wheel come down gently to the runway. Do not attempt to hold the nose wheel off the runway for aero braking or other reasons. After touchdown hold the elevator in the neutral position and maintain aileron in the wind. Roll out until the airspeed is &lt;30 KTS and smoothly apply a constant brake pedal pressure to affect the desired braking action. Do not release the brake pedal pressure until the airplane speed has been reduced to a safe taxi speed. The brakes of the B23 are very effective. Do not attempt to modulate, pump or improve the braking by any other special techniques as this will not improve braking action. Do not brake suddenly, abruptly or at a too high roll out airspeed as this has the potential to lock the main wheels and result in blown tires, loss of control of the aircraft and departing the runway surface. If the aircraft should bounce after touchdown, hold or re-establish a normal landing attitude and add power as necessary to control the rate of descent. Power need not be added for a shallow bounce or skip. When a high, hard bounce occurs initiate a go- around. Apply go-around power and use normal go-around procedures.</p>
+</div></details>
+<details class="proc" data-title="crosswind technique"><summary><span>Crosswind technique</span><span class="src">p. 17</span></summary><div class="blocks">
+<p>For crosswind landings, the de-crab during flare technique is used in combination with the sideslip (wing low) technique. The B23 has a maximum demonstrated crosswind limit of 15KTS and it is EACM ATO policy that landings exceeding this limit are prohibited. When wind conditions are variable and the direction is 60° or greater offset from landing direction, consider increasing your speed on final approach to counter the effects of a headwind rapidly shifting to a tailwind during the flare and touchdown. Maintain wings level throughout the approach with the correct crab angle to maintain the desired final approach ground track. Just prior to touchdown while initiating the flare procedure, downwind rudder is applied to eliminate the crab and align the airplane with the runway centerline. As rudder is applied, the upwind wing sweeps forward developing roll. Counteract this roll by simultaneous application of aileron control into the wind. During the flare and landing use aileron to keep the upwind wing lower to control the lateral drift. This results in the upwind main gear touching the runway first before the downwind main gear touches the runway. The touchdown is made with cross controls. Throughout the touchdown and roll out phase upwind aileron application is utilized to prevent the upwind wing from lifting and rudder is used to maintain rollout directional control.</p>
+</div></details>
+<details class="proc" data-title="normal landing"><summary><span>Normal landing</span><span class="src">p. 18</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Fly the STANDARD CIRCUIT procedure (items 1-19)</span></div>
+<div class="step"><span class="snum">2.</span><span>Adjust aimpoint and airspeed to affect the desired touchdown point</span></div>
+<div class="step"><span class="snum">3.</span><span>Start the flare and horizontal flight just before touchdown</span></div>
+<div class="step"><span class="snum">4.</span><span>Smoothly close the throttle</span></div>
+<div class="step"><span class="snum">5.</span><span>Use the rudder to align the nose of the aircraft with the runway centerline</span></div>
+<div class="step"><span class="snum">6.</span><span>Use aileron to stay over centerline and control drift (lateral movement)</span></div>
+<div class="step"><span class="snum">7.</span><span>Increase pitch attitude, maintain level flight</span></div>
+<div class="step"><span class="snum">8.</span><span>Touch down on main wheels</span></div>
+<div class="step"><span class="snum">9.</span><span>Hold backpressure on the stick to guard the nosewheel</span></div>
+<div class="step"><span class="snum">10.</span><span>Smoothly lower the nose</span></div>
+<div class="step"><span class="snum">11.</span><span>Hold elevator neutral and maintain stick into the wind</span></div>
+<div class="step"><span class="snum">12.</span><span>Maintain directional control with rudder and nosewheel steering</span></div>
+<div class="step"><span class="snum">13.</span><span>When speed &lt;30 KTS smoothly apply brakes until at safe taxi speed</span></div>
+<div class="step"><span class="snum">14.</span><span>Leave the runway when convenient or as directed</span></div>
+<div class="step"><span class="snum">15.</span><span>Perform AFTER LANDING checklist when clear of the runway and beyond the stop bar</span></div>
+</div></details>
+<details class="proc" data-title="crosswind landing"><summary><span>Crosswind landing</span><span class="src">p. 18</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Do not land when crosswind exceeds max demonstrated (15 KTS)!</span></div>
+<div class="step"><span class="snum">2.</span><span>Fly STANDARD CIRCUIT (items 1-19)</span></div>
+<div class="step"><span class="snum">3.</span><span>Correct for crosswind drift on all circuit legs</span></div>
+<div class="step"><span class="snum">4.</span><span>Start the flare and horizontal flight just before touchdown</span></div>
+<div class="step"><span class="snum">5.</span><span>Smoothly close the throttle</span></div>
+<div class="step"><span class="snum">6.</span><span>Use the rudder to align the nose of the aircraft with the runway centerline</span></div>
+<div class="step"><span class="snum">7.</span><span>Use aileron to stay over centerline and control lateral drift (max 15°)</span></div>
+<div class="step"><span class="snum">8.</span><span>Increase pitch attitude, maintain cross control</span></div>
+<div class="step"><span class="snum">9.</span><span>Touch down on upwind wheel</span></div>
+<div class="step"><span class="snum">10.</span><span>Hold backpressure on the stick to guard the nosewheel</span></div>
+<div class="step"><span class="snum">11.</span><span>Smoothly lower the nose</span></div>
+<div class="step"><span class="snum">12.</span><span>Hold elevator neutral and maintain stick into the wind</span></div>
+<div class="step"><span class="snum">13.</span><span>Maintain directional control with rudder and nosewheel steering</span></div>
+<div class="step"><span class="snum">14.</span><span>When speed &lt;30 KTS smoothly apply brakes until at safe taxi speed</span></div>
+<div class="step"><span class="snum">15.</span><span>Leave the runway when convenient or as directed</span></div>
+<div class="step"><span class="snum">16.</span><span>Perform AFTER LANDING checklist when clear of the runway and beyond the stop bar</span></div>
+</div></details>
+<details class="proc" data-title="flapless landing"><summary><span>Flapless landing</span><span class="src">p. 19</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Fly STANDARD CIRCUIT (items 1-7)</span></div>
+<div class="step"><span class="snum">2.</span><span>Reduce throttle to ± 12-14” MAP after turning base</span></div>
+<div class="step"><span class="snum">3.</span><span>Start descent, Pitch for 75 KIAS, adjust trim</span></div>
+<div class="step"><span class="snum">4.</span><span>Turn to final with ± 20°, maximum 30° of bank</span></div>
+<div class="step"><span class="snum">5.</span><span>Call “Propeller full forward” &amp; select Propeller Full forward</span></div>
+<div class="step"><span class="snum">6.</span><span>Pitch for 70 KIAS, adjust trim</span></div>
+<div class="step"><span class="snum">7.</span><span>Establish 3° glide path</span></div>
+<div class="step"><span class="snum">8.</span><span>On short final call “Propeller full forward” &amp; select Propeller Full forward</span></div>
+<div class="step"><span class="snum">9.</span><span>On short final call “Carb heat off” &amp; select carb heat off</span></div>
+<div class="step"><span class="snum">10.</span><span>Call “Landing Checklist” &amp; accomplish the LANDING CHECKLIST</span></div>
+<div class="step"><span class="snum">11.</span><span>Proceed according NORMAL LANDING (items 2-15)</span></div>
+</div></details>
+<details class="proc" data-title="short field landing"><summary><span>Short field landing</span><span class="src">p. 19</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Fly STANDARD CIRCUIT (items 1-13)</span></div>
+<div class="step"><span class="snum">2.</span><span>Pitch for 60 KIAS, adjust trim</span></div>
+<div class="step"><span class="snum">3.</span><span>Establish 3° glide path</span></div>
+<div class="step"><span class="snum">4.</span><span>On short final call “Propeller full forward” &amp; select Propeller Full forward</span></div>
+<div class="step"><span class="snum">5.</span><span>On short final call “Carb heat off” &amp; select carb heat off</span></div>
+<div class="step"><span class="snum">6.</span><span>Call “Landing Checklist” &amp; accomplish the LANDING CHECKLIST</span></div>
+<div class="step"><span class="snum">7.</span><span>Proceed according NORMAL LANDING (items 2-15)</span></div>
+</div></details>
+<details class="proc" data-title="soft field landing"><summary><span>Soft field landing</span><span class="src">p. 19</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Fly STANDARD CIRCUIT (items 1-19)</span></div>
+<div class="step"><span class="snum">2.</span><span>Fly NORMAL LANDING (items 1-7)</span></div>
+<div class="step"><span class="snum">3.</span><span>Smoothly touchdown on main wheels</span></div>
+<div class="step"><span class="snum">4.</span><span>Hold backpressure on the stick to guard the nosewheel</span></div>
+<div class="step"><span class="snum">5.</span><span>Smoothly and slowly lower the nose</span></div>
+<div class="step"><span class="snum">6.</span><span>Maintain backpressure on the stick to minimize pressure on nosewheel</span></div>
+<div class="step"><span class="snum">7.</span><span>Roll out without the use of brakes if possible</span></div>
+<div class="step"><span class="snum">8.</span><span>Keep the aircraft rolling at all times</span></div>
+<div class="step"><span class="snum">9.</span><span>Leave the runway when convenient or as directed</span></div>
+<div class="step"><span class="snum">10.</span><span>Perform AFTER LANDING checklist while rolling (use extreme caution with lookout)</span></div>
+</div></details>
+<details class="proc" data-title="touch and go"><summary><span>Touch and go</span><span class="src">p. 19</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>After landing do not use brakes, maintain runway centerline</span></div>
+<div class="step"><span class="snum">2.</span><span>Call “Flaps 10” select Flaps 10</span></div>
+<div class="step"><span class="snum">3.</span><span>Confirm carburetor heat OFF</span></div>
+<div class="step"><span class="snum">4.</span><span>Confirm Propeller control full forward</span></div>
+<div class="step"><span class="snum">5.</span><span>Trim set for take-off</span></div>
+<div class="step"><span class="snum">6.</span><span>Throttle smoothly and slowly select full power</span></div>
+<div class="step"><span class="snum">7.</span><span>Proceed according to Normal Take-Off (items 12-21)</span></div>
+</div></details>
+<details class="proc" data-title="go around"><summary><span>Go around</span><span class="src">p. 20</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Call “Go Around”</span></div>
+<div class="step"><span class="snum">2.</span><span>Simultaneously select throttle full power and pitch up to a slight climbing attitude</span></div>
+<div class="step"><span class="snum">3.</span><span>Propeller control full forward</span></div>
+<div class="step"><span class="snum">4.</span><span>Select Carburetor heat OFF</span></div>
+<div class="step"><span class="snum">5.</span><span>Call “Flaps 10” select Flaps 10</span></div>
+<div class="step"><span class="snum">6.</span><span>Reset trim and maintain coordinated flight</span></div>
+<div class="step"><span class="snum">7.</span><span>Proceed according NORMAL TAKE-OFF (items 18-21)</span></div>
+</div></details>
+</div>
+<h2 class="proc-cat" data-cat="Abnormal">Abnormal <span class="count">12</span></h2>
+<div class="proc-list" data-cat="Abnormal">
+<details class="proc" data-title="emergency priorities"><summary><span>Emergency priorities</span><span class="src">p. 21</span></summary><div class="blocks">
+<p>When an emergency or non-normal situation occurs, the pilot in command should:</p>
+<h3>• MAINTAIN AIRCRAFT CONTROL</h3>
+<div class="bullet"><span aria-hidden="true">•</span><span>Priority number one is to control the aircraft</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Assure proper Airspeed, Altitude, Pitch, Power, Trim and</span></div>
+<p>Configuration for sustained flight</p>
+<h3>• ANALYZE THE SITUATION</h3>
+<div class="bullet"><span aria-hidden="true">•</span><span>Identify the problem/ failure</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Are there any indication lights, CAUTIONS or WARNINGS</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Is there time available? Urgency?</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Immediate action required?</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Is there time available for in depth analysis?</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Identify the appropriate MEMORY ITEMS or EMERGENCY</span></div>
+<p>checklist</p>
+<h3>• TAKE THE PROPER ACTION / EXECUTE</h3>
+<div class="bullet"><span aria-hidden="true">•</span><span>Execute the appropriate MEMORY ITEMS</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Execute the appropriate EMERGENCY checklist</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Communicate intentions with ATC and passengers</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Review and recheck your analysis and actions</span></div>
+<h3>• LAND AS SOON AS CONDITIONS PERMIT</h3>
+<div class="bullet"><span aria-hidden="true">•</span><span>Prepare a landing at the most suitable airport /location</span></div>
+<p>according to the urgency and severity of the emergency/ non-normal situation</p>
+</div></details>
+<details class="proc" data-title="emergency checklist guidance"><summary><span>Emergency checklist guidance</span><span class="src">p. 21–22</span></summary><div class="blocks">
+<p>The aircraft EMERGENCY CHECKLIST contains checklists used by the pilot to manage emergency and abnormal situations. The checklists are grouped in sections which match system description or certain emergency or abnormal conditions. Checklists can have both memory and reference items. Memory items are critical items that must be performed before reading the checklist. Emergency checklists start with steps to correct the situation. If needed, information for planning the rest of the flight is included. While every attempt is made to supply needed emergency checklists, it is not possible to develop checklists for all conceivable situations. In some multiple failure situations, the pilot may need to combine the elements of more than one checklist. In all situations, the pilot must assess the situation and use good judgment to determine the safest course of action. It should be noted that, in determining the safest course of action, troubleshooting, i.e., taking steps beyond published emergency checklist steps, may cause further loss of system function or system failure. Troubleshooting should only be considered when completion of the published emergency checklist results in an unacceptable situation. There are some situations where the pilot must land at the nearest suitable airport. These situations include, but are not limited to, conditions where:</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>the emergency checklist includes the item “Land as soon as practical”;</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>any other situation determined by the pilot to have a significant adverse effect on</span></div>
+<p>safety if the flight is continued. It must be stressed that for smoke that continues or a fire that cannot be positively confirmed to be completely extinguished, the earliest possible descent, landing, and evacuation must be done. If a smoke or fire situation becomes uncontrollable, the pil ot should consider an immediate landing. Immediate landing implies immediate diversion to a runway or any suitable field. In a severe situation, the pilot should consider a tailwind landing, an off-airport landing, or ditching.</p>
+</div></details>
+<details class="proc" data-title="rejected take-off · decision"><summary><span>Rejected take-off · decision</span><span class="src">p. 22</span></summary><div class="blocks">
+<p>The pilot may make the decision to reject the take-off at any time. The take-off may be rejected in case of:</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>abnormal situation</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>system failure(s)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>unusual noise or vibration</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>unintentional opening of canopy</span></div>
+<p>The take-off must be rejected in case of:</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>emergency situation</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>engine failure</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>fire or fire warning</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>control problems (and/or unable to fly</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>unsafe situations</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>as directed by ATC</span></div>
+<p>If the decision is to reject the take-off, the pilot must clearly announce “STOP”, immediately start the rejected take-off manoeuvre and maintain control of the airplane. In order not to distract attention during the rejected take-off, no information about the reason of the RTO will be given to ATC until the airplane has come to a complete stop.</p>
+</div></details>
+<details class="proc" data-title="rejected take-off · maneuver"><summary><span>Rejected take-off · maneuver</span><span class="src">p. 23</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Retard throttle to idle</span></div>
+<div class="step"><span class="snum">2.</span><span>Apply brakes as necessary and maintain directional control</span></div>
+<div class="step"><span class="snum">3.</span><span>Call “STOP”</span></div>
+<div class="step"><span class="snum">4.</span><span>When the airplane has stopped, set the Parking Brake</span></div>
+<div class="step"><span class="snum">5.</span><span>Analyze the situation</span></div>
+<div class="step"><span class="snum">6.</span><span>State the nature of the failure / malfunction</span></div>
+<div class="step"><span class="snum">7.</span><span>Take appropriate action (MEMORY ITEMS and/or EMERGENCY</span></div>
+<h3>CHECKLIST)</h3>
+<div class="step"><span class="snum">8.</span><span>Communicate RTO with ATC or transmit in blind at uncontrolled field</span></div>
+<div class="step"><span class="snum">9.</span><span>Continue with RTO follow-up, securing aircraft and coordinating with ATC</span></div>
+<h3>NOTE</h3>
+<p>If the manoeuvre is performed for training purposes at EHEH, ATC shall be informed prior to starting the manoeuvre according to KLu OBA, initiate the manoeuvre at a maximum of 40 KIAS and only when the braking action is good.</p>
+</div></details>
+<details class="proc" data-title="glide in from circuit altitude"><summary><span>Glide in from circuit altitude</span><span class="src">p. 23</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Fly STANDARD CIRCUIT (items 1-6)</span></div>
+<div class="step"><span class="snum">2.</span><span>Maintain speed 80 KIAS</span></div>
+<div class="step"><span class="snum">3.</span><span>Determine the Throttle Idle Point</span></div>
+<div class="step"><span class="snum">4.</span><span>Pitch for Best Glide Speed 67 KIAS</span></div>
+<div class="step"><span class="snum">5.</span><span>When landing assured, call “Propeller full forward” &amp; select Propeller Full forward</span></div>
+<div class="step"><span class="snum">6.</span><span>Call “Flaps 10” select Flaps 10 (if required)</span></div>
+<div class="step"><span class="snum">7.</span><span>Pitch to maintain 67 KIAS</span></div>
+<div class="step"><span class="snum">8.</span><span>Trim as required</span></div>
+<div class="step"><span class="snum">9.</span><span>Call “Flaps 25” select Flaps 25 (if required)</span></div>
+<div class="step"><span class="snum">10.</span><span>Pitch for 65 KIAS</span></div>
+<div class="step"><span class="snum">11.</span><span>Adjust trim</span></div>
+<div class="step"><span class="snum">12.</span><span>Call “Landing Checklist” &amp; accomplish the LANDING CHECKLIST</span></div>
+<div class="step"><span class="snum">13.</span><span>Touchdown at 60 KIAS</span></div>
+<div class="step"><span class="snum">14.</span><span>Execute NORMAL LANDING (items 5-15)</span></div>
+<h3>NOTE</h3>
+<p>Be aware of increased descent rate and the need to start the flare earlier to arrest it. During the Glide In maneuver, it is possible that the B23 Electronic Stability and Protection System (ESP-X) Envelope Protection mode engages due to “excessive” descent attitude. This can be overridden with the CWS button and will disengage after holding the button for 5 seconds or below 200 ft AGL. ESP-X can be disarmed in the G3X prior to starting the maneuver if necessary.</p>
+</div></details>
+<details class="proc" data-title="engine malfunctions · briefing"><summary><span>Engine malfunctions · briefing</span><span class="src">p. 24</span></summary><div class="blocks">
+<p>Engine malfunctions require immediate attention and action from the pilot. Depending on the condition, altitude and airspeed, the time available to run MEMORY ITEMS, troubleshoot, restart the engine or prepare for a forced landing can vary significantly. In order to optimize overall success during an engine malfunction emergency with the B23, prioritized Engine Emergency Checks are used. During simulated engine malfunctions, the student should call the actions and only touch the controls and switches suffixed and labeled with (T). These are referred to as “touch drill” items only.</p>
+</div></details>
+<details class="proc" data-title="engine emergency checks"><summary><span>Engine emergency checks</span><span class="src">p. 24</span></summary><div class="blocks">
+<h3>Immediate Action</h3>
+<div class="bullet"><span aria-hidden="true">•</span><span>Fuel selector —  Other tanks</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Carburetor heat —  ON (T if OAT &gt;=10°C)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Fuel pump switch —  ON</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Ignition —  BOTH</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Fuel quantity —  Check</span></div>
+<h3>Troubleshooting</h3>
+<div class="bullet"><span aria-hidden="true">•</span><span>Ignition —  Check L/R for proper running (T)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Fuel selector  —  Check fullest tank</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Fuel quantity  —  Checked</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Engine instruments —  Checked</span></div>
+<h3>Engine Restart</h3>
+<div class="bullet"><span aria-hidden="true">•</span><span>Fuel pump —  ON</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Fuel Selector —  Fullest tank</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Airspeed —  75 KIAS</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Ignition  — BOTH</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Starter — Engage (if needed) (T)</span></div>
+<h3>Crash Drill</h3>
+<div class="bullet"><span aria-hidden="true">•</span><span>Seatbelts  —  Tighten</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Fuel selector —  OFF (T)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Fuel pump —  OFF (T)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Ignition — OFF (T)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Flaps — As required</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Master switch  — OFF (T)</span></div>
+</div></details>
+<details class="proc" data-title="engine failure after take-off"><summary><span>Engine failure after take-off</span><span class="src">p. 25</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Aggressively pitch down for glide attitude to achieve 67 KIAS</span></div>
+<div class="step"><span class="snum">2.</span><span>Select a landing area (within ±30° of runway centerline)</span></div>
+<div class="step"><span class="snum">3.</span><span>Execute IMMEDIATE ACTION checks</span></div>
+<div class="step"><span class="snum">4.</span><span>When landing assured Call “Flaps 10” select Flaps 10 (if required)</span></div>
+<div class="step"><span class="snum">5.</span><span>Maintain 67 KIAS</span></div>
+<div class="step"><span class="snum">6.</span><span>Execute TROUBLESHOOTING checks (time permitting)</span></div>
+<div class="step"><span class="snum">7.</span><span>Call “Flaps 25” select Flaps 25 (if required)</span></div>
+<div class="step"><span class="snum">8.</span><span>Pitch for 65 KIAS</span></div>
+<div class="step"><span class="snum">9.</span><span>Execute CRASH DRILL checks</span></div>
+<div class="step"><span class="snum">10.</span><span>Touchdown at 60 KIAS</span></div>
+<div class="step"><span class="snum">11.</span><span>Execute RTO MANEUVER (items 4-9)</span></div>
+<h3>NOTE</h3>
+<p>Be aware of increased descent rate and the need to start the flare earlier to arrest it.</p>
+</div></details>
+<details class="proc" data-title="forced landing"><summary><span>Forced landing</span><span class="src">p. 25</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Pitch for Best Glide Speed 67 KIAS and adjust trim</span></div>
+<div class="step"><span class="snum">2.</span><span>Depending on altitude/position turn and select a suitable landing area</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Above 1,500 FT AGL turn downwind and select the most</span></div>
+<p>suitable landing area within reach and fly to the 1,000 FT point</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>Below 1,500 FT turn directly to base leg</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Below 750 FT AGL you are on final</span></div>
+<div class="step"><span class="snum">3.</span><span>Execute IMMEDIATE ACTION checks</span></div>
+<div class="step"><span class="snum">4.</span><span>Communicate</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Transmit “May Day” call (T)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Set transponder to 7700 (T)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Set ELT to ON (T)</span></div>
+<div class="step"><span class="snum">5.</span><span>Execute TROUBLESHOOTING checks (if time available)</span></div>
+<div class="step"><span class="snum">6.</span><span>Execute ENGINE RESTART checks (if warranted)</span></div>
+<div class="step"><span class="snum">7.</span><span>After passing 1,000 FT point turn to base leg</span></div>
+<div class="step"><span class="snum">8.</span><span>On final adjust aimpoint to 1/3 down field from beginning landing field</span></div>
+<div class="step"><span class="snum">9.</span><span>When landing assured Call “Flaps 10” select Flaps 10 (if required)</span></div>
+<div class="step"><span class="snum">10.</span><span>Maintain 67 KIAS</span></div>
+<div class="step"><span class="snum">11.</span><span>Call “Flaps 25” select Flaps 25 (if required)</span></div>
+<div class="step"><span class="snum">12.</span><span>Pitch for 65 KIAS</span></div>
+<div class="step"><span class="snum">13.</span><span>Adjust aimpoint to beginning of landing field</span></div>
+<div class="step"><span class="snum">14.</span><span>Execute CRASH DRILL checks</span></div>
+<div class="step"><span class="snum">15.</span><span>Touchdown at 60 KIAS</span></div>
+<div class="step"><span class="snum">16.</span><span>Execute RTO MANEUVER (items 4-7)</span></div>
+<div class="step"><span class="snum">17.</span><span>Evacuate aircraft, ensure safety of passengers and self</span></div>
+<div class="step"><span class="snum">18.</span><span>Conatct Emergency Services</span></div>
+<div class="step"><span class="snum">19.</span><span>Execute the ATO Emergency Response Plan</span></div>
+</div></details>
+<details class="proc" data-title="precautionary landing · when"><summary><span>Precautionary landing · when</span><span class="src">p. 26</span></summary><div class="blocks">
+<p>Consider a precautionary landing when:</p>
+<div class="bullet"><span aria-hidden="true">•</span><span>Weather deteriorates below VMC minima</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>After UDP (and not capable of Night VFR flight)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Unable to make an airport</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Lost</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Low on fuel</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Other circumstance affecting flight safety</span></div>
+</div></details>
+<details class="proc" data-title="precautionary landing · maneuver"><summary><span>Precautionary landing · maneuver</span><span class="src">p. 26</span></summary><div class="blocks">
+<div class="step"><span class="snum">1.</span><span>Identify and select a suitable landing field free of obstacles</span></div>
+<div class="step"><span class="snum">2.</span><span>Communicate intentions</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Transmit “PAN PAN” call (T)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Set transponder to 7700 (T)</span></div>
+<div class="bullet"><span aria-hidden="true">•</span><span>Set ELT to ON (T)</span></div>
+<div class="step"><span class="snum">3.</span><span>Position the aircraft on downwind of the suitable landing field</span></div>
+<div class="step"><span class="snum">4.</span><span>Descend to circuit altitude 500 FT AGL</span></div>
+<div class="step"><span class="snum">5.</span><span>Perform downwind checks</span></div>
+<div class="step"><span class="snum">6.</span><span>Make a descending turn towards the selected landing field and carry out an inspection run at 80 KIAS at 200 FT AGL</span></div>
+<div class="step"><span class="snum">7.</span><span>Check the condition of the landing area</span></div>
+<div class="step"><span class="snum">8.</span><span>Check the heading in poor visibility</span></div>
+<div class="step"><span class="snum">9.</span><span>Aim for a landmark in good visibility</span></div>
+<div class="step"><span class="snum">10.</span><span>Climb to 500 ft AGL circuit altitude on the up wind leg</span></div>
+<div class="step"><span class="snum">11.</span><span>Check position for downwind</span></div>
+<div class="step"><span class="snum">12.</span><span>Turn to crosswind</span></div>
+<div class="step"><span class="snum">13.</span><span>Check the location of the landing area</span></div>
+<div class="step"><span class="snum">14.</span><span>Continue the turn to downwind</span></div>
+<div class="step"><span class="snum">15.</span><span>Perform downwind checks</span></div>
+<div class="step"><span class="snum">16.</span><span>Turn to base when the landing area is 60° behind the wing</span></div>
+<div class="step"><span class="snum">17.</span><span>Fly the SHORT FIELD LANDING procedure</span></div>
+<div class="step"><span class="snum">18.</span><span>Evacuate aircraft, ensure safety of passengers and self</span></div>
+<div class="step"><span class="snum">19.</span><span>Contact Emergency Services</span></div>
+<div class="step"><span class="snum">20.</span><span>Execute the ATO Emergency Response Plan</span></div>
+</div></details>
+<details class="proc" data-title="inadvertent spin recovery (pare)"><summary><span>Inadvertent spin recovery (PARE)</span><span class="src">p. 27</span></summary><div class="blocks">
+<p class="warn">Warning: Aerobatics and Intentional Spins are prohibited maneuvers for</p>
+<p>the Bristell B23 aircraft.</p>
+<div class="step"><span class="snum">1.</span><span>Power — Idle</span></div>
+<div class="step"><span class="snum">2.</span><span>Ailerons — Neutral</span></div>
+<div class="step"><span class="snum">3.</span><span>Rudder pedals — Full rudder (opposite direction of rotation)</span></div>
+<div class="step"><span class="snum">4.</span><span>Elevator — Push forward</span></div>
+<div class="step"><span class="snum">5.</span><span>Flaps — Retract</span></div>
+<h3>When rotation stops:</h3>
+<div class="step"><span class="snum">6.</span><span>Rudder pedals — Neutral</span></div>
+<div class="step"><span class="snum">7.</span><span>Level wings and ease out of ensuing dive</span></div>
+</div></details>
+</div>
+  </section>
+  <section id="view-reference" hidden>
+    <p class="hint">Circuit pattern &amp; limitations — readable on phone and desktop, no fixed sizes.</p>
+    <div class="ref-grid">
+      <div class="card"><h2>Downwind — 700 ft AGL</h2><dl class="kv"><dt>Brakes</dt><dd>Checked</dd><dt>Fuel selector</dt><dd>Fullest</dd><dt>Throttle</dt><dd>80 kt (20–22″)</dd><dt>Prop</dt><dd>5000 RPM</dd><dt>Carb heat</dt><dd>On if OAT &lt; 10 °C</dd><dt>Fuel pump</dt><dd>On</dd><dt>Landing light</dt><dd>On</dd><dt>Ignition</dt><dd>Both</dd><dt>A/P &amp; FD</dt><dd>Off</dd><dt>Crosswind</dt><dd>Within limits</dd></dl></div>
+      <div class="card"><h2>Base</h2><dl class="kv"><dt>Throttle</dt><dd>70 kt (14–16″)</dd><dt>VFE</dt><dd>82 kt</dd><dt>Flaps</dt><dd>1 (10°)</dd></dl></div>
+      <div class="card"><h2>Final — min 300 ft AGL</h2><dl class="kv"><dt>Flaps</dt><dd>2 (25°)</dd><dt>Speed</dt><dd>65 kt</dd><dt>Prop</dt><dd>Forward</dd><dt>Carb heat</dt><dd>Off</dd></dl></div>
+      <div class="card"><h2>Take off</h2><dl class="kv"><dt>Flaps</dt><dd>1 (10°)</dd><dt>Lift-off</dt><dd>50 kt</dd><dt>Initial climb</dt><dd>64 kt</dd></dl></div>
+      <div class="card"><h2>Upwind &gt; 250 ft AGL</h2><dl class="kv"><dt>Speed</dt><dd>74 kt</dd><dt>Flaps</dt><dd>Up</dd><dt>Throttle</dt><dd>Keep full</dd><dt>Prop</dt><dd>5400 RPM</dd></dl></div>
+      <div class="card"><h2>Cruise</h2><dl class="kv"><dt>Throttle</dt><dd>100 kt (25″)</dd><dt>Prop</dt><dd>5000 RPM</dd><dt>Fuel pump</dt><dd>Off</dd></dl></div>
+    </div>
+    <div class="ref-grid" style="margin-top:10px">
+      <div class="card"><h2>Mass (kg)</h2><dl class="kv"><dt>MTOM*</dt><dd>600–750</dd><dt>Max zero-wing</dt><dd>660</dd><dt>Basic empty**</dt><dd>±450</dd></dl><p class="hint">*depending on CG · ** check weighing report</p><h2>Fuel</h2><dl class="kv"><dt>Usable fuel</dt><dd>118 L</dd><dt>Consumption</dt><dd>18 L/h</dd></dl><h2>Load factor</h2><dl class="kv"><dt>Flaps up</dt><dd>+4 / −2</dd><dt>Flaps down</dt><dd>+2 / 0</dd></dl></div>
+      <div class="card"><h2>Speeds (kt)</h2><table class="sheet"><tbody>
+      <tr><td>VS0</td><td>44</td></tr><tr><td>VS1</td><td>51</td></tr><tr><td>VX</td><td>62</td></tr><tr><td>VX (10°)</td><td>64</td></tr><tr><td>VY</td><td>74</td></tr><tr><td>VY (10°)</td><td>75</td></tr><tr><td>VBG (glide)</td><td>67</td></tr><tr><td>VNE</td><td>157</td></tr><tr><td>VNO</td><td>136</td></tr><tr><td>VA</td><td>99</td></tr><tr><td>VFE</td><td>82</td></tr><tr><td>X-wind</td><td>15</td></tr>
+      </tbody></table></div>
+      <div class="card"><h2>Engine (RPM)</h2><dl class="kv"><dt>Max T/O (5 min)</dt><dd>5800</dd><dt>Max continuous</dt><dd>5500</dd><dt>Min oil</dt><dd>3.3 L</dd><dt>Max oil</dt><dd>3.8 L</dd></dl><h2>Power setting</h2><table class="sheet"><thead><tr><th></th><th>Prop</th><th>Throttle</th></tr></thead><tbody>
+      <tr><td>Take off</td><td>FWD</td><td>Full</td></tr><tr><td>Climb</td><td>5400</td><td>Full</td></tr><tr><td>Cruise</td><td>5000</td><td>25″</td></tr><tr><td>Descend</td><td>5000</td><td>20″</td></tr><tr><td>Downwind</td><td>5000</td><td>20–22″</td></tr><tr><td>Base</td><td>5000</td><td>14–16″</td></tr><tr><td>Final</td><td>FWD</td><td>14–16″</td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.tabs button')];
+const views={checklist:document.getElementById('view-checklist'),procedures:document.getElementById('view-procedures'),reference:document.getElementById('view-reference')};
+const bars={checklist:document.getElementById('bar-checklist'),procedures:document.getElementById('bar-procedures'),reference:null};
+function show(name){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.view===name?'true':'false'));for(const k in views)views[k].hidden=k!==name;for(const k in bars){const el=bars[k];if(el)el.hidden=k!==name;}location.hash=name;}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+// checklist groups
+const sel=document.getElementById('group');
+const glist=[...document.querySelectorAll('.cl-group')];
+function gshow(i){i=Math.max(0,Math.min(glist.length-1,i));glist.forEach(g=>g.hidden=+g.dataset.group!==i);sel.value=String(i);}
+sel.addEventListener('change',()=>gshow(+sel.value));
+document.getElementById('gprev').onclick=()=>gshow(+sel.value-1);
+document.getElementById('gnext').onclick=()=>gshow(+sel.value+1);
+// tap-to-check with localStorage
+const KEY='b23done1';
+let done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+document.querySelectorAll('#view-checklist .row').forEach((r,i)=>{r.dataset.i=i;if(done.has(i))r.classList.add('done');const t=()=>{r.classList.toggle('done');r.classList.contains('done')?done.add(i):done.delete(i);localStorage.setItem(KEY,JSON.stringify([...done]));};r.addEventListener('click',t);r.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t();}});});
+document.getElementById('reset').onclick=()=>{done.clear();localStorage.removeItem(KEY);document.querySelectorAll('#view-checklist .row.done').forEach(r=>r.classList.remove('done'));};
+// Keep only one procedure expanded at a time, across all categories.
+const procedures=[...document.querySelectorAll('#view-procedures details.proc')];
+procedures.forEach(d=>d.addEventListener('toggle',()=>{
+  if(d.open)procedures.forEach(other=>{if(other!==d)other.open=false;});
+}));
+// procedures filter
+const q=document.getElementById('q');
+const chips=[...document.querySelectorAll('#cats button')];
+let cat='all';
+chips.forEach(b=>b.onclick=()=>{cat=b.dataset.cat;chips.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));apply();});
+q.addEventListener('input',apply);
+function apply(){const needle=q.value.trim().toLowerCase();document.querySelectorAll('#view-procedures .proc').forEach(d=>{const inCat=cat==='all'||d.closest('.proc-list').dataset.cat===cat;const hit=!needle||d.dataset.title.includes(needle)||d.textContent.toLowerCase().includes(needle);d.hidden=!(inCat&&hit);});document.querySelectorAll('#view-procedures .proc-cat, #view-procedures .proc-list').forEach(el=>{const c=el.dataset.cat;if(cat!=='all'&&c!==cat){el.hidden=true;return;}const list=el.classList.contains('proc-cat')?el.nextElementSibling:el;const any=[...list.querySelectorAll('.proc')].some(d=>!d.hidden);el.hidden=!any;});}
+if(location.hash){const v=location.hash.slice(1);if(views[v])show(v);}
+</script>
+</body>
+</html>
